@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1030754630455",
+    "firebase_url": "https://study-mission-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "study-mission",
+    "storage_bucket": "study-mission.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1030754630455:android:741ed0f362c969a3e638b2",
+        "android_client_info": {
+          "package_name": "com.piash.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1030754630455-q7pm5fs90l2076i2flegvj2mcn47ot6g.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.piash.app",
+            "certificate_hash": "0ac6f11c1ac05d35a0a81ff92a276d30680f4200"
+          }
+        },
+        {
+          "client_id": "1030754630455-64ca3m5qdkq6253mnug1rolh9ua3o24h.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyADGTlitwWv1wTdbm5XB9Kq6LmiXbIgiLQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1030754630455-64ca3m5qdkq6253mnug1rolh9ua3o24h.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
