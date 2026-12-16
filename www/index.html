@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
+<title>Mission🎯 — Study Tracker</title>
+<style>
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%;}
+html,body{margin:0; padding:0; width:100%; overflow-x:hidden;}
+
+:root{
+  --bg:#FAF8FF;
+  --card:#FFFFFF;
+  --text:#22223B;
+  --sub:#6E6E8F;
+  --primary:#4B5FE8;
+  --primary-soft:#ECEEFC;
+  --amber:#FFB648;
+  --amber-soft:#FFF3E0;
+  --good:#3DDC97;
+  --good-soft:#E4FBF2;
+  --warn:#FF6B6B;
+  --warn-soft:#FFECEC;
+  --line:#EDEAF7;
+  --radius:20px;
+  --shadow:0 8px 24px rgba(75,95,232,0.08);
+  --c1:#4B5FE8; --c1s:#ECEEFC;
+  --c2:#E8A33D; --c2s:#FFF3E0;
+  --c3:#2FB88F; --c3s:#E4FBF2;
+  --c4:#E2648B; --c4s:#FDEBEE;
+  --c5:#2FA8C4; --c5s:#E7F6FA;
+  --c6:#8C63D1; --c6s:#F3ECFB;
+}
+[data-theme="dark"]{
+  --bg:#14162B;
+  --card:#1D2038;
+  --text:#F2F1FA;
+  --sub:#9C9CC0;
+  --primary:#7C8CFF;
+  --primary-soft:#252A4A;
+  --amber:#FFC670;
+  --amber-soft:#332614;
+  --good:#4FE3AA;
+  --good-soft:#152C24;
+  --warn:#FF8080;
+  --warn-soft:#2E1A1E;
+  --line:#2A2D4D;
+  --shadow:0 8px 24px rgba(0,0,0,0.35);
+}
+body{
+  font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg); color:var(--text); transition:background .3s,color .3s;
+  min-height:100vh;
+}
+h1,h2,h3,.brand-word,.auth-title,.title{font-family:'Sora','Plus Jakarta Sans',sans-serif;}
+#app{max-width:480px; margin:0 auto; min-height:100vh; position:relative; padding-bottom:88px;}
+.screen{display:none; padding:20px 20px 8px; word-break:break-word;}
+.screen.active{display:block; animation:pageTurn .4s cubic-bezier(.2,.7,.3,1);}
+@keyframes pageTurn{
+  from{opacity:0; transform:translateX(14px);}
+  to{opacity:1; transform:translateX(0);}
+}
+@media (prefers-reduced-motion: reduce){ .screen.active{animation:none;} }
+
+h1,h2,h3{margin:0 0 4px;}
+.eyebrow{color:var(--sub); font-size:13px; font-weight:600; letter-spacing:.02em;}
+.title{font-size:25px; font-weight:800; margin-bottom:18px;}
+.card{background:var(--card); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); margin-bottom:14px;}
+
+input, select{
+  width:100%; padding:14px 16px; border-radius:16px; border:1.5px solid var(--line);
+  background:var(--bg); color:var(--text); font-size:15px; margin-bottom:12px; outline:none;
+  font-family:inherit; -webkit-appearance:none; appearance:none;
+}
+input:focus, select:focus{border-color:var(--primary);}
+
+button{
+  border:none; cursor:pointer; font-family:inherit; font-weight:700; font-size:15px;
+  border-radius:16px; padding:14px 18px; transition:transform .15s, opacity .15s, box-shadow .2s;
+  -webkit-appearance:none; appearance:none;
+}
+button:active{transform:scale(0.96);}
+.btn-primary{background:var(--primary); color:#fff; width:100%; display:flex; align-items:center; justify-content:center; gap:8px;}
+.btn-primary:disabled{opacity:.6; cursor:not-allowed;}
+.btn-ghost{background:transparent; color:var(--primary); width:100%; border:1.5px solid var(--primary-soft);}
+.btn-soft{background:var(--primary-soft); color:var(--primary);}
+.btn-google{
+  width:100%; background:var(--card); color:var(--text); border:1.5px solid var(--line);
+  display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.divider{display:flex; align-items:center; gap:10px; color:var(--sub); font-size:12.5px; margin:16px 0;}
+.divider::before,.divider::after{content:""; flex:1; height:1px; background:var(--line);}
+.link{color:var(--primary); font-size:14px; cursor:pointer; font-weight:600;}
+.link-row{text-align:right; margin:-4px 0 14px; font-size:13.5px;}
+.link-row.center-link{text-align:center; color:var(--sub); margin-top:20px;}
+.center{display:flex; align-items:center; justify-content:center; min-height:100vh; flex-direction:column; padding:20px;}
+
+.logo-mark{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--primary),var(--amber));display:flex;align-items:center;justify-content:center;margin-bottom:14px; box-shadow:0 10px 24px rgba(75,95,232,0.25); color:#fff; flex-shrink:0;}
+.brand-word{font-size:24px; font-weight:800; margin-bottom:6px;}
+.tagline{color:var(--sub); font-size:14.5px; text-align:center; max-width:280px; margin-bottom:34px; line-height:1.5;}
+.welcome-actions{width:100%; max-width:320px; display:flex; flex-direction:column; gap:12px;}
+.loader-dots{display:flex; gap:6px; margin-top:18px;}
+.loader-dots span{width:8px; height:8px; border-radius:50%; background:var(--primary); animation:bounce 1.2s infinite ease-in-out;}
+.loader-dots span:nth-child(2){animation-delay:.15s;}
+.loader-dots span:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,80%,100%{transform:translateY(0); opacity:.5;} 40%{transform:translateY(-6px); opacity:1;}}
+
+.auth-wrap{max-width:400px; margin:0 auto; padding-top:8px;}
+.back-btn{margin-bottom:18px; color:var(--text);}
+.auth-head{margin-bottom:22px;}
+.auth-title{font-size:23px; font-weight:800;}
+.auth-sub{color:var(--sub); font-size:14px; margin-top:2px;}
+
+.field{position:relative; margin-bottom:16px;}
+.field input{
+  width:100%; padding:20px 16px 8px; border-radius:16px; border:1.5px solid var(--line);
+  background:var(--card); color:var(--text); font-size:15px; margin-bottom:0; outline:none;
+}
+.field label{
+  position:absolute; left:16px; top:16px; color:var(--sub); font-size:15px;
+  pointer-events:none; transition:all .18s ease; max-width:calc(100% - 60px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.field input:focus{ border-color:var(--amber); box-shadow:0 0 0 4px var(--amber-soft), 0 0 18px rgba(255,182,72,0.25); }
+.field input:focus ~ label, .field input:not(:placeholder-shown) ~ label{ top:7px; font-size:11px; font-weight:700; color:var(--primary); }
+.eye-toggle{position:absolute; right:14px; top:15px; cursor:pointer; opacity:.55; color:var(--sub); display:flex;}
+
+.strength-row{display:flex; align-items:center; gap:10px; margin:-6px 0 14px;}
+.strength-bar{flex:1; height:6px; background:var(--line); border-radius:6px; overflow:hidden;}
+.strength-fill{height:100%; width:0%; border-radius:6px; background:var(--warn); transition:width .25s, background .25s;}
+.strength-text{font-size:12px; color:var(--sub); font-weight:700; min-width:44px; text-align:right;}
+
+.terms-row{display:flex; align-items:flex-start; gap:10px; font-size:13px; color:var(--sub); margin-bottom:18px; line-height:1.5; cursor:pointer;}
+.terms-row input{width:18px; height:18px; margin:2px 0 0; flex-shrink:0; accent-color:var(--primary);}
+
+.trust-line{display:flex; align-items:center; justify-content:center; gap:6px; text-align:center; font-size:12.5px; color:var(--sub); margin-top:16px;}
+.banner-error{ background:var(--warn-soft); color:var(--warn); border-radius:14px; padding:12px 14px; font-size:13.5px; font-weight:600; margin-bottom:16px; line-height:1.5; }
+.banner-success{ background:var(--good-soft); color:var(--good); border-radius:14px; padding:12px 14px; font-size:13.5px; font-weight:600; margin-bottom:16px; line-height:1.5; }
+.btn-spinner{ width:16px; height:16px; border-radius:50%; border:2.5px solid rgba(255,255,255,0.4); border-top-color:#fff; animation:spin .7s linear infinite; }
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.chip-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;}
+.chip{padding:10px 16px; border-radius:14px; background:var(--card); border:1.5px solid var(--line); font-size:14px; font-weight:600; cursor:pointer; color:var(--text);}
+.chip.sel{background:var(--primary); border-color:var(--primary); color:#fff;}
+.reveal-block{animation:revealIn .3s ease;}
+@keyframes revealIn{from{opacity:0; transform:translateY(-8px);} to{opacity:1; transform:translateY(0);}}
+
+.navbar{position:fixed; bottom:0; left:0; right:0; background:var(--card); border-top:1px solid var(--line);
+  max-width:480px; margin:0 auto; display:flex; padding:10px 8px calc(10px + env(safe-area-inset-bottom)); z-index:50;}
+.navitem{flex:1; text-align:center; padding:6px 0; border-radius:14px; color:var(--sub); font-size:11px; font-weight:700; cursor:pointer;}
+.navitem .ic{display:flex; align-items:center; justify-content:center; margin-bottom:3px;}
+.navitem.active{color:var(--primary); background:var(--primary-soft);}
+
+.topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;}
+.icon-btn{width:40px;height:40px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);cursor:pointer; flex-shrink:0;}
+
+.reminder-banner{background:var(--amber-soft); color:#95661A; border-radius:18px; padding:14px 16px; margin-bottom:14px; font-size:13.5px; font-weight:600; display:flex; align-items:center; gap:10px;}
+[data-theme="dark"] .reminder-banner{color:var(--amber);}
+
+/* Hero countdown */
+.hero-countdown{display:flex; align-items:center; gap:16px; cursor:pointer; background:linear-gradient(135deg, var(--card), var(--primary-soft));}
+.ring-wrap{position:relative; width:84px; height:84px; flex-shrink:0;}
+.ring-center{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px;}
+.hero-info{flex:1; min-width:0;}
+.hero-days{font-size:22px; font-weight:800; font-family:'Sora',sans-serif; margin-bottom:2px;}
+.hero-days.urgency-safe{color:var(--primary);}
+.hero-days.urgency-soon{color:var(--amber);}
+.hero-days.urgency-critical{color:var(--warn);}
+.hero-line{font-size:12.5px; color:var(--sub); line-height:1.4; margin-bottom:3px;}
+.hero-examname{font-size:11.5px; color:var(--sub); font-weight:700; opacity:.8;}
+
+.mission-path{position:relative; padding-left:6px;}
+.stage{display:flex; gap:14px; margin-bottom:6px;}
+.node-col{display:flex; flex-direction:column; align-items:center; width:40px;}
+.node{width:40px; height:40px; border-radius:50%; background:var(--card); border:3px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:var(--sub); flex-shrink:0;}
+.node.done{background:var(--good); border-color:var(--good); color:#fff;}
+.node.current{border-color:var(--primary); color:var(--primary); box-shadow:0 0 0 5px var(--primary-soft);}
+.stem{width:3px; flex:1; background:var(--line); min-height:14px;}
+.stem.done{background:var(--good);}
+.stage-body{flex:1; padding-bottom:14px; min-width:0;}
+
+.subject-card{display:flex; align-items:center; gap:12px; cursor:pointer;}
+.subject-icon-chip{width:42px; height:42px; border-radius:13px; display:flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0;}
+.subject-main{flex:1; min-width:0;}
+.subj-name{font-weight:800; font-size:15.5px;}
+.subj-meta{color:var(--sub); font-size:12.5px; margin:3px 0 7px; display:flex; align-items:center; gap:5px; flex-wrap:wrap;}
+.health-dot{display:inline-block; width:7px; height:7px; border-radius:50%; flex-shrink:0;}
+.health-good{background:var(--good);}
+.health-warn{background:var(--amber);}
+.progress-bar{height:7px; background:var(--line); border-radius:8px; overflow:hidden;}
+.progress-fill{height:100%; background:var(--good); border-radius:8px; transition:width .4s;}
+.subject-chevron{color:var(--sub); flex-shrink:0; display:flex;}
+
+.add-card{
+  display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer;
+  border:2px dashed var(--line); border-radius:var(--radius); padding:16px; color:var(--primary);
+  font-weight:700; font-size:14.5px; margin-bottom:14px; transition:background .15s, border-color .15s;
+}
+.add-card:active{background:var(--primary-soft); border-color:var(--primary);}
+.add-ic{display:flex; align-items:center; justify-content:center;}
+
+.row-delete{color:var(--sub); opacity:.45; cursor:pointer; display:flex; align-items:center; flex-shrink:0; padding:6px; margin:-6px; transition:opacity .15s, color .15s;}
+.row-delete:active{opacity:1; color:var(--warn);}
+
+/* Subject detail */
+#screen-subject-detail{padding-top:16px;}
+.detail-header{border-radius:var(--radius); padding:26px 20px; text-align:center; color:#fff; margin-bottom:18px; background:linear-gradient(135deg, var(--primary), var(--c6));}
+.detail-icon{width:44px; height:44px; border-radius:14px; background:rgba(255,255,255,0.22); display:flex; align-items:center; justify-content:center; margin:0 auto 10px;}
+.detail-name{font-size:19px; font-weight:800; margin-bottom:14px; font-family:'Sora',sans-serif;}
+.detail-ring-wrap{position:relative; width:110px; height:110px; margin:0 auto 14px;}
+.detail-ring-center{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:800;}
+.detail-stats-line{font-size:13px; opacity:.92; font-weight:600;}
+
+.chapter-row{display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--line);}
+.chapter-row:last-child{border-bottom:none;}
+.checkbox{width:24px; height:24px; border-radius:8px; border:2px solid var(--line); flex-shrink:0; display:flex; align-items:center; justify-content:center; cursor:pointer; color:#fff;}
+.checkbox.on{background:var(--good); border-color:var(--good);}
+.chapter-text{font-size:14.5px; flex:1;}
+.chapter-text.on{text-decoration:line-through; color:var(--sub);}
+
+.stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;}
+.stat-card{background:var(--card); border-radius:18px; padding:16px; box-shadow:var(--shadow);}
+.stat-num{font-size:25px; font-weight:800; display:flex; align-items:center; gap:6px; font-family:'Sora',sans-serif;}
+.stat-label{font-size:12.5px; color:var(--sub); font-weight:600; margin-top:2px;}
+
+/* Classes (todo-style) */
+.class-row{display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line);}
+.class-row:last-child{border-bottom:none;}
+.class-row .class-main{flex:1; min-width:0;}
+.class-row .class-name{font-weight:700; font-size:14.5px;}
+.class-row .class-name.on{text-decoration:line-through; color:var(--sub);}
+.class-meta-row{display:flex; align-items:center; gap:7px; margin-top:3px; flex-wrap:wrap;}
+.tag{font-size:10.5px; font-weight:800; padding:4px 9px; border-radius:8px;}
+.tag-online{background:var(--primary-soft); color:var(--primary);}
+.tag-offline{background:var(--good-soft); color:var(--good);}
+.tag-private{background:var(--amber-soft); color:#95661A;}
+[data-theme="dark"] .tag-private{color:var(--amber);}
+.class-time{font-size:12px; color:var(--sub);}
+
+.msg-banner{background:linear-gradient(135deg,var(--primary),var(--c6)); color:#fff; border-radius:20px; padding:18px; margin-bottom:16px;}
+.msg-banner .t{font-weight:800; font-size:15.5px; margin-bottom:2px; font-family:'Sora',sans-serif;}
+.msg-banner .s{font-size:13px; opacity:.92;}
+
+.modal-bg{position:fixed; inset:0; background:rgba(20,22,43,0.45); display:none; align-items:flex-end; z-index:100;}
+.modal-bg.show{display:flex;}
+.modal{background:var(--card); width:100%; max-width:480px; margin:0 auto; border-radius:24px 24px 0 0; padding:22px; max-height:85vh; overflow-y:auto; animation:slideUp .32s cubic-bezier(.34,1.4,.64,1);}
+@keyframes slideUp{from{transform:translateY(40px); opacity:0} to{transform:translateY(0); opacity:1}}
+.modal-icon-head{width:46px; height:46px; border-radius:14px; background:var(--primary-soft); color:var(--primary); display:flex; align-items:center; justify-content:center; margin-bottom:12px;}
+
+.confetti-layer{position:fixed; inset:0; pointer-events:none; z-index:200;}
+.confetti{position:absolute; width:8px; height:14px; top:-20px; border-radius:2px; animation:fall 1.4s ease-in forwards;}
+@keyframes fall{to{transform:translateY(100vh) rotate(400deg); opacity:0;}}
+
+/* Settings */
+.settings-row{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+.settings-label{display:flex; align-items:center; gap:8px; font-weight:700; font-size:14.5px;}
+.settings-ic{display:flex; color:var(--sub);}
+.switch{position:relative; display:inline-block; width:48px; height:28px; flex-shrink:0;}
+.switch input{opacity:0; width:0; height:0;}
+.slider{position:absolute; cursor:pointer; inset:0; background:var(--line); border-radius:28px; transition:.2s;}
+.slider::before{position:absolute; content:""; height:22px; width:22px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s; box-shadow:0 2px 4px rgba(0,0,0,0.2);}
+.switch input:checked + .slider{background:var(--primary);}
+.switch input:checked + .slider::before{transform:translateX(20px);}
+
+/* Parts / Ongsho system */
+.part-card{display:flex; align-items:center; gap:12px; cursor:pointer; padding:13px 0; border-bottom:1px solid var(--line); transition:opacity .15s;}
+.part-card:last-child{border-bottom:none;}
+.part-card:active{opacity:.65;}
+.part-icon-chip{width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0; font-weight:800; font-size:13px; font-family:'Sora',sans-serif;}
+.part-main{flex:1; min-width:0;}
+.part-name{font-weight:800; font-size:14.5px;}
+.part-meta{color:var(--sub); font-size:12px; margin:3px 0 6px;}
+.part-progress-bar{height:6px; background:var(--line); border-radius:6px; overflow:hidden;}
+.part-progress-fill{height:100%; background:var(--good); border-radius:6px; transition:width .4s;}
+
+/* Checkbox micro-interaction */
+@keyframes checkPop{0%{transform:scale(1);} 45%{transform:scale(1.28);} 100%{transform:scale(1);}}
+.checkbox.pop{animation:checkPop .32s cubic-bezier(.34,1.56,.64,1);}
+button:active, .chip:active, .add-card:active, .subject-card:active, .part-card:active, .icon-btn:active, .icon-btn-sm:active{transform:scale(0.96);}
+
+/* Empty states */
+.empty-state{text-align:center; padding:30px 14px;}
+.empty-state .es-emoji{font-size:32px; margin-bottom:8px; display:block;}
+.empty-state .es-text{font-size:13.5px; color:var(--sub); line-height:1.55; max-width:260px; margin:0 auto;}
+
+/* Small icon button (edit / secondary actions) */
+.icon-btn-sm{width:34px; height:34px; border-radius:10px; background:var(--card); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); cursor:pointer; flex-shrink:0; color:var(--sub); transition:transform .15s;}
+.detail-header-actions{display:flex; gap:8px;}
+
+/* Class routine extras */
+.class-row{cursor:pointer; transition:opacity .15s;}
+.class-row:active{opacity:.65;}
+.tag-college{background:var(--c5s); color:var(--c5);}
+[data-theme="dark"] .tag-college{color:var(--c5);}
+.class-note{font-size:11.5px; color:var(--sub); margin-top:3px; opacity:.85;}
+
+/* Question row (yes/no style chips reused, label) */
+.field-label-row{font-size:13px; font-weight:700; color:var(--sub); margin:-2px 0 10px;}
+
+::-webkit-scrollbar{display:none;}
+
+@media (max-width:340px){
+  .title{font-size:22px;}
+  .stat-num{font-size:21px;}
+  .hero-days{font-size:19px;}
+}
+
+/* ---------- Routine (phase plan + weekly structure) — added section ---------- */
+.rt-section-title{font-size:12.5px; font-weight:800; letter-spacing:.03em; text-transform:uppercase; color:var(--sub); margin:24px 2px 10px;}
+.rt-phase{display:flex; gap:13px;}
+.rt-phase-bar{width:4px; border-radius:6px; flex-shrink:0; background:var(--line);}
+.rt-phase.active .rt-phase-bar{background:var(--primary);}
+.rt-phase.done .rt-phase-bar{background:var(--good);}
+.rt-phase.active{box-shadow:0 0 0 2px var(--primary) inset, var(--shadow);}
+.rt-phase-body{flex:1; min-width:0;}
+.rt-phase-top{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;}
+.rt-phase-name{font-weight:800; font-size:15px;}
+.rt-phase-hours{font-size:12px; font-weight:800; padding:4px 10px; border-radius:20px; background:var(--primary-soft); color:var(--primary); white-space:nowrap;}
+.rt-phase.active .rt-phase-hours{background:var(--primary); color:#fff;}
+.rt-phase-dates{font-size:12px; color:var(--sub); margin-top:3px; font-weight:600;}
+.rt-phase-desc{font-size:13.5px; color:var(--sub); margin-top:7px; line-height:1.5;}
+.rt-status-tag{font-size:11px; font-weight:800; margin-top:9px; letter-spacing:.02em;}
+.rt-status-tag.active{color:var(--primary);}
+.rt-status-tag.done{color:var(--good);}
+.rt-status-tag.upcoming{color:var(--sub);}
+
+.rt-week{display:flex; flex-direction:column; gap:8px;}
+.rt-day{display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:14px; background:var(--bg);}
+.rt-day-name{font-size:12.5px; font-weight:800; color:var(--sub); width:44px; flex-shrink:0;}
+.rt-day.checkpoint .rt-day-name{color:#95661A;}
+[data-theme="dark"] .rt-day.checkpoint .rt-day-name{color:var(--amber);}
+.rt-subjects{display:flex; flex-wrap:wrap; gap:6px; flex:1;}
+.rt-tag{font-size:12px; padding:4px 10px; border-radius:8px; font-weight:700; white-space:nowrap;}
+.rt-tag.heavy{background:var(--warn-soft); color:var(--warn);}
+.rt-tag.light{background:var(--good-soft); color:var(--good);}
+.rt-tag.checkpoint{background:var(--amber-soft); color:#95661A;}
+[data-theme="dark"] .rt-tag.checkpoint{color:var(--amber);}
+
+.rt-legend{display:flex; gap:14px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line); font-size:11.5px; color:var(--sub); flex-wrap:wrap;}
+.rt-legend span{display:flex; align-items:center; gap:6px;}
+.rt-dot{width:8px; height:8px; border-radius:50%; display:inline-block; flex-shrink:0;}
+
+
+/* ===== Minimal mono theme ===== */
+:root{--f:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Hind Siliguri",sans-serif;
+--bg:#F4F4F4;--card:#FFF;--card2:#FAFAFA;--text:#0A0A0A;--sub:#7A7A7A;--primary:#0A0A0A;--primary-soft:#EEE;
+--amber:#6B6B6B;--amber-soft:#EFEFEF;--good:#0A0A0A;--good-soft:#EEE;--warn:#C62828;--warn-soft:#FBECEC;--line:#E8E8E8;
+--radius:22px;--on:#fff;--nav:rgba(255,255,255,.82);
+--shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);
+--c1:#0A0A0A;--c2:#3D3D3D;--c3:#6B6B6B;--c4:#8E8E8E;--c5:#262626;--c6:#555;
+--c1s:#EEE;--c2s:#EEE;--c3s:#EEE;--c4s:#EEE;--c5s:#EEE;--c6s:#EEE;}
+[data-theme="dark"]{--bg:#000;--card:#111;--card2:#161616;--text:#F5F5F5;--sub:#8F8F8F;--primary:#fff;--primary-soft:#1E1E1E;
+--amber:#B5B5B5;--amber-soft:#1E1E1E;--good:#fff;--good-soft:#1E1E1E;--warn:#FF6B6B;--warn-soft:#2A1717;--line:#262626;
+--on:#000;--nav:rgba(17,17,17,.82);--shadow:0 0 0 1px rgba(255,255,255,.05),0 12px 32px rgba(0,0,0,.6);
+--c1:#F5F5F5;--c2:#CFCFCF;--c3:#A8A8A8;--c4:#8A8A8A;--c5:#E0E0E0;--c6:#B8B8B8;}
+body,button,input,select{font-family:var(--f);}
+h1,h2,h3,.brand-word,.auth-title,.title,.hero-days,.stat-num,.detail-name,.part-icon-chip,.msg-banner .t{font-family:var(--f);letter-spacing:-.02em;}
+#app{padding-top:env(safe-area-inset-top);}
+.card,.stat-card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);box-shadow:var(--shadow);}
+.hero-countdown{background:linear-gradient(135deg,var(--card),var(--primary-soft));}
+.btn-primary,.btn-ghost,.btn-google,.btn-soft{min-height:50px;}
+.btn-primary{background:linear-gradient(180deg,#2b2b2b,#000);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.22);}
+[data-theme="dark"] .btn-primary{background:linear-gradient(180deg,#fff,#d6d6d6);color:#000;box-shadow:0 8px 20px rgba(255,255,255,.1);}
+.btn-ghost{border-color:var(--line);color:var(--text);}
+.btn-soft{color:var(--text);}
+input,select{font-size:16px;}
+input:focus,select:focus,.field input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(128,128,128,.16);}
+.field input:focus ~ label,.field input:not(:placeholder-shown) ~ label{color:var(--text);}
+.chip{transition:background .2s,color .2s,border-color .2s;}
+.chip.sel,.node.done,.checkbox.on,.rt-phase.active .rt-phase-hours{color:var(--on);}
+.checkbox{transition:background .2s,border-color .2s;}
+.navbar{background:var(--nav);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);}
+.navitem{transition:background .25s,color .25s,transform .15s;}
+.navitem.active{background:var(--primary);color:var(--on);}
+.logo-mark{background:linear-gradient(145deg,#000,#3a3a3a);}
+[data-theme="dark"] .logo-mark{background:linear-gradient(145deg,#fff,#b5b5b5);color:#000;}
+.detail-header,.msg-banner{background:linear-gradient(145deg,#000,#333);color:#fff;box-shadow:var(--shadow);}
+[data-theme="dark"] .detail-header,[data-theme="dark"] .msg-banner{background:linear-gradient(145deg,#1c1c1c,#3a3a3a);border:1px solid #2e2e2e;}
+[data-theme="dark"] .subject-icon-chip,[data-theme="dark"] .part-icon-chip{color:#000;}
+.progress-fill,.part-progress-fill{transition:width .7s cubic-bezier(.2,.8,.2,1);}
+.slider::before{box-shadow:0 2px 6px rgba(0,0,0,.25);}
+.switch input:checked + .slider::before{background:var(--on);}
+.modal-bg{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+.modal{animation:slideUp .4s cubic-bezier(.2,.8,.2,1);}
+.add-card{color:var(--text);}
+.btn-spinner{border-color:rgba(128,128,128,.4);border-top-color:currentColor;}
+#net-pill{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-90px);background:var(--primary);color:var(--on);padding:9px 16px;border-radius:99px;font-size:12.5px;font-weight:700;z-index:300;transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow);white-space:nowrap;}
+#net-pill.show{transform:translate(-50%,0);}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+
+.field textarea{width:100%;padding:26px 16px 10px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:16px;min-height:130px;resize:none;outline:none;}
+.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(128,128,128,.16);}
+.field textarea:focus ~ label,.field textarea:not(:placeholder-shown) ~ label{top:7px;font-size:11px;font-weight:700;color:var(--text);}
+.pomo-time{font-size:56px;font-weight:800;text-align:center;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:6px 0 0;}
+.pomo-mode{text-align:center;color:var(--sub);font-size:13px;font-weight:600;margin:2px 0 12px;}
+.pomo-row{display:flex;gap:10px;}.pomo-row button{flex:1;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+.cal-cell{aspect-ratio:1;border-radius:8px;background:var(--line);transition:background .3s;}
+.cal-cell.on{background:var(--primary);}.cal-cell.today{outline:2px solid var(--sub);outline-offset:2px;}
+.today-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;}
+.today-row:last-child{border-bottom:none;}.today-row .s{font-size:12px;color:var(--sub);font-weight:600;}.today-row .n{font-weight:700;font-size:15px;}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- LOADING -->
+  <div class="screen active" id="screen-loading">
+    <div class="center">
+      <div class="logo-mark"></div>
+      <div class="brand-word">Mission</div>
+      <div class="loader-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- WELCOME -->
+  <div class="screen" id="screen-welcome">
+    <div class="center">
+      <div class="logo-mark"></div>
+      <div class="brand-word">Mission</div>
+      <div class="tagline">তোমার পড়াশোনার যাত্রাটা, একটু গুছিয়ে রাখা হোক</div>
+      <div class="welcome-actions">
+        <button class="btn-primary" id="btn-go-signup"><span class="btn-label">শুরু করি</span></button>
+        <button class="btn-ghost" id="btn-go-login">আগে থেকে অ্যাকাউন্ট আছে</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="screen" id="screen-login">
+    <div class="auth-wrap">
+      <div class="icon-btn back-btn" data-back="welcome"></div>
+      <div class="auth-head">
+        <div class="auth-title">আবার স্বাগতম</div>
+        <div class="auth-sub">তোমার মিশন চালিয়ে যাও</div>
+      </div>
+      <div id="login-banner" class="banner-error" style="display:none;"></div>
+      <div class="field">
+        <input type="email" id="login-email" placeholder=" " autocomplete="email">
+        <label for="login-email">ইমেইল</label>
+      </div>
+      <div class="field">
+        <input type="password" id="login-pass" placeholder=" " autocomplete="current-password">
+        <label for="login-pass">পাসওয়ার্ড</label>
+        <span class="eye-toggle" data-target="login-pass"></span>
+      </div>
+      <div class="link-row"><span class="link" id="link-forgot">পাসওয়ার্ড ভুলে গেছো?</span></div>
+      <button class="btn-primary" id="btn-do-login">
+        <span class="btn-label">লগ ইন করো</span>
+        <span class="btn-spinner" style="display:none;"></span>
+      </button>
+      <div class="divider">অথবা</div>
+      <button class="btn-google" id="btn-do-google">
+        <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.57 2.7-3.87 2.7-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.9-2.26c-.8.54-1.84.86-3.06.86-2.36 0-4.36-1.6-5.07-3.74H.95v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.93 10.68A5.4 5.4 0 0 1 3.65 9c0-.58.1-1.15.28-1.68V4.99H.95A9 9 0 0 0 0 9c0 1.45.35 2.83.95 4.01l2.98-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .95 4.99l2.98 2.33C4.64 5.18 6.64 3.58 9 3.58z"/></svg>
+        Google দিয়ে চালিয়ে যাও
+      </button>
+      <div class="trust-line"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> তোমার তথ্য গোপন ও এনক্রিপ্টেড থাকে</div>
+      <div class="link-row center-link">নতুন এখানে? <span class="link" id="link-go-signup">অ্যাকাউন্ট তৈরি করো</span></div>
+    </div>
+  </div>
+
+  <!-- SIGNUP -->
+  <div class="screen" id="screen-signup">
+    <div class="auth-wrap">
+      <div class="icon-btn back-btn" data-back="welcome"></div>
+      <div class="auth-head">
+        <div class="auth-title">অ্যাকাউন্ট তৈরি করো</div>
+        <div class="auth-sub">এক মিনিটেই শুরু করা যায়</div>
+      </div>
+      <div id="signup-banner" class="banner-error" style="display:none;"></div>
+      <div class="field">
+        <input type="text" id="signup-name" placeholder=" " autocomplete="name">
+        <label for="signup-name">তোমার নাম</label>
+      </div>
+      <div class="field">
+        <input type="email" id="signup-email" placeholder=" " autocomplete="email">
+        <label for="signup-email">ইমেইল</label>
+      </div>
+      <div class="field">
+        <input type="password" id="signup-pass" placeholder=" " autocomplete="new-password">
+        <label for="signup-pass">পাসওয়ার্ড</label>
+        <span class="eye-toggle" data-target="signup-pass"></span>
+      </div>
+      <div class="strength-row">
+        <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+        <span class="strength-text" id="strength-text"></span>
+      </div>
+      <label class="terms-row">
+        <input type="checkbox" id="signup-terms">
+        <span>আমি <span class="link">শর্তাবলী</span> ও <span class="link">প্রাইভেসি পলিসি</span>-তে সম্মত</span>
+      </label>
+      <button class="btn-primary" id="btn-do-signup">
+        <span class="btn-label">অ্যাকাউন্ট তৈরি করো</span>
+        <span class="btn-spinner" style="display:none;"></span>
+      </button>
+      <div class="divider">অথবা</div>
+      <button class="btn-google" id="btn-do-google-signup">
+        <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.9c1.7-1.57 2.7-3.87 2.7-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.9-2.26c-.8.54-1.84.86-3.06.86-2.36 0-4.36-1.6-5.07-3.74H.95v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.93 10.68A5.4 5.4 0 0 1 3.65 9c0-.58.1-1.15.28-1.68V4.99H.95A9 9 0 0 0 0 9c0 1.45.35 2.83.95 4.01l2.98-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .95 4.99l2.98 2.33C4.64 5.18 6.64 3.58 9 3.58z"/></svg>
+        Google দিয়ে চালিয়ে যাও
+      </button>
+      <div class="trust-line"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> তোমার তথ্য গোপন ও এনক্রিপ্টেড থাকে</div>
+      <div class="link-row center-link">অ্যাকাউন্ট আছে? <span class="link" id="link-go-login">লগ ইন করো</span></div>
+    </div>
+  </div>
+
+  <!-- FORGOT -->
+  <div class="screen" id="screen-forgot">
+    <div class="auth-wrap">
+      <div class="icon-btn back-btn" data-back="login"></div>
+      <div class="auth-head">
+        <div class="auth-title">পাসওয়ার্ড রিসেট</div>
+        <div class="auth-sub">ইমেইল দাও, রিসেট লিংক পাঠিয়ে দিচ্ছি</div>
+      </div>
+      <div id="forgot-banner" class="banner-error" style="display:none;"></div>
+      <div id="forgot-success" class="banner-success" style="display:none;"></div>
+      <div class="field">
+        <input type="email" id="forgot-email" placeholder=" ">
+        <label for="forgot-email">ইমেইল</label>
+      </div>
+      <button class="btn-primary" id="btn-do-forgot">
+        <span class="btn-label">রিসেট লিংক পাঠাও</span>
+        <span class="btn-spinner" style="display:none;"></span>
+      </button>
+      <div class="link-row center-link"><span class="link" data-back="login">লগ ইন-এ ফিরে যাও</span></div>
+    </div>
+  </div>
+
+  <!-- ONBOARDING -->
+  <div class="screen" id="screen-onboard">
+    <div class="title">তোমার মিশন সেট করো</div>
+    <div class="eyebrow" id="onboard-step-label" style="margin-bottom:14px;">ধাপ ১ — কোন পরীক্ষার জন্য প্রস্তুতি নিচ্ছো?</div>
+    <div class="chip-row" id="exam-chips">
+      <div class="chip" data-v="HSC">HSC</div>
+      <div class="chip" data-v="SSC">SSC</div>
+      <div class="chip" data-v="Admission">Admission</div>
+      <div class="chip" data-v="BCS/Job">BCS/চাকরি</div>
+      <div class="chip" data-v="Custom">নিজের মতো</div>
+    </div>
+
+    <div id="batch-reveal" class="reveal-block" style="display:none;">
+      <div class="eyebrow" style="margin-bottom:10px;">তোমার ব্যাচ/সাল বেছে নাও</div>
+      <div class="chip-row" id="batch-chips"></div>
+      <div class="field" id="batch-custom-field" style="display:none;">
+        <input id="batch-custom-input" placeholder=" ">
+        <label for="batch-custom-input">ব্যাচ/সেশন লিখো</label>
+      </div>
+    </div>
+
+    <div class="card reveal-block" id="onboard-details" style="display:none;">
+      <div class="eyebrow" style="margin-bottom:8px;">পরীক্ষার নাম (ইচ্ছা করলে বদলাও)</div>
+      <input id="exam-name" placeholder="যেমন: HSC 2027">
+      <div class="eyebrow" style="margin-bottom:8px;">পরীক্ষার তারিখ (ঐচ্ছিক — কাউন্টডাউন চালু হবে)</div>
+      <input id="exam-date" type="date">
+      <button class="btn-primary" id="btn-onboard-done"><span class="btn-label">মিশন শুরু করো 🚀</span></button>
+    </div>
+  </div>
+
+  <!-- MISSION -->
+  <div class="screen" id="screen-mission">
+    <div class="topbar">
+      <div class="title" style="margin-bottom:0;">তোমার মিশন ম্যাপ</div>
+    </div>
+    <div id="reminder-holder"></div>
+    <div class="card hero-countdown" id="hero-countdown">
+      <div class="ring-wrap">
+        <svg width="84" height="84" viewBox="0 0 84 84">
+          <circle cx="42" cy="42" r="35" fill="none" stroke="var(--line)" stroke-width="8"/>
+          <circle id="ring-progress" cx="42" cy="42" r="35" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" stroke-dasharray="219.9" stroke-dashoffset="219.9" transform="rotate(-90 42 42)" style="transition:stroke-dashoffset .5s ease, stroke .3s ease;"/>
+        </svg>
+        <div class="ring-center" id="ring-center-text">0%</div>
+      </div>
+      <div class="hero-info">
+        <div class="hero-days" id="hero-days">—</div>
+        <div class="hero-line" id="hero-line">পরীক্ষার তারিখ যোগ করলে এখানে কাউন্টডাউন শুরু হবে।</div>
+        <div class="hero-examname" id="hero-examname"></div>
+      </div>
+    </div>
+    <div class="msg-banner" id="dyn-msg">
+      <div class="t">স্বাগতম!</div>
+      <div class="s">আজকের একটা চ্যাপ্টার শেষ করে শুরু করো।</div>
+    </div>
+    <div id="today-card"></div>
+    <div class="mission-path" id="mission-path"></div>
+  </div>
+
+  <!-- SUBJECT DETAIL -->
+  <div class="screen" id="screen-subject-detail">
+    <div class="topbar" style="margin-bottom:14px;">
+      <div class="icon-btn back-btn" id="btn-back-detail"></div>
+      <div class="icon-btn" id="btn-delete-subject"></div>
+    </div>
+    <div class="detail-header" id="detail-header">
+      <div class="detail-icon" id="detail-icon"></div>
+      <div class="detail-name" id="detail-name"></div>
+      <div class="detail-ring-wrap">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="10"/>
+          <circle id="detail-ring-progress" cx="55" cy="55" r="46" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 55 55)" style="transition:stroke-dashoffset .5s ease;"/>
+        </svg>
+        <div class="detail-ring-center" id="detail-ring-center">0%</div>
+      </div>
+      <div class="detail-stats-line" id="detail-stats-line"></div>
+    </div>
+    <div id="detail-chapters"></div>
+    <div class="add-card" id="add-chapter-card">
+      <span class="add-ic"></span>
+      <span id="add-chapter-card-label">চ্যাপ্টার যোগ করো</span>
+    </div>
+  </div>
+
+  <!-- PART DETAIL -->
+  <div class="screen" id="screen-part-detail">
+    <div class="topbar" style="margin-bottom:14px;">
+      <div class="icon-btn back-btn" id="btn-back-part-detail"></div>
+      <div class="detail-header-actions">
+        <div class="icon-btn-sm" id="btn-edit-part"></div>
+        <div class="icon-btn-sm" id="btn-delete-part"></div>
+      </div>
+    </div>
+    <div class="detail-header" id="part-detail-header">
+      <div class="detail-icon" id="part-detail-icon"></div>
+      <div class="detail-name" id="part-detail-name"></div>
+      <div class="detail-ring-wrap">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="10"/>
+          <circle id="part-detail-ring-progress" cx="55" cy="55" r="46" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289" transform="rotate(-90 55 55)" style="transition:stroke-dashoffset .5s ease;"/>
+        </svg>
+        <div class="detail-ring-center" id="part-detail-ring-center">0%</div>
+      </div>
+      <div class="detail-stats-line" id="part-detail-stats-line"></div>
+    </div>
+    <div id="part-chapters"></div>
+    <div class="add-card" id="add-partchapter-card">
+      <span class="add-ic"></span>
+      <span>চ্যাপ্টার যোগ করো</span>
+    </div>
+  </div>
+
+  <!-- CLASSES -->
+  <div class="screen" id="screen-classes">
+    <div class="topbar"><div class="title" style="margin-bottom:0;">ক্লাস রুটিন</div></div>
+    <div class="card" id="classes-list"></div>
+    <div class="add-card" id="add-class-card">
+      <span class="add-ic"></span>
+      <span>ক্লাস যোগ করো</span>
+    </div>
+  </div>
+
+  <!-- ROUTINE (phase plan + weekly structure) -->
+  <div class="screen" id="screen-routine">
+    <div class="topbar"><div class="title" style="margin-bottom:0;">স্টাডি রুটিন</div></div>
+
+    <div class="rt-section-title">প্রগ্রেস ট্র্যাক — ৩ ফেজ</div>
+    <div id="routine-phases"></div>
+
+    <div class="rt-section-title">উইকলি স্ট্রাকচার</div>
+    <div class="card">
+      <div class="rt-week" id="routine-week"></div>
+      <div class="rt-legend">
+        <span><span class="rt-dot" style="background:var(--warn);"></span>হেভি সাবজেক্ট</span>
+        <span><span class="rt-dot" style="background:var(--good);"></span>হালকা সাবজেক্ট</span>
+        <span><span class="rt-dot" style="background:var(--amber);"></span>চেকপয়েন্ট (রিভিশন)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="screen" id="screen-progress">
+    <div class="topbar"><div class="title" style="margin-bottom:0;">প্রোগ্রেস রিপোর্ট</div></div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num" id="stat-today">0%</div><div class="stat-label">আজকের প্রোগ্রেস</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-streak">0</div><div class="stat-label">স্ট্রিক (দিন)</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-week">0%</div><div class="stat-label">এই সপ্তাহ</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-month">0%</div><div class="stat-label">এই মাস</div></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">ফোকাস টাইমার</div>
+      <select id="pomo-subject"></select>
+      <div class="pomo-time" id="pomo-time">25:00</div>
+      <div class="pomo-mode" id="pomo-mode">পড়ার সময়</div>
+      <div class="pomo-row"><button class="btn-primary" id="pomo-start">শুরু করো</button><button class="btn-soft" id="pomo-reset">রিসেট</button></div>
+      <div class="pomo-mode" id="pomo-today"></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:10px;">স্ট্রিক ক্যালেন্ডার (শেষ ৩৫ দিন)</div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:8px;">দৈনিক টার্গেট (অটো হিসাব)</div>
+      <div id="daily-target" style="font-size:14.5px;"></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:8px;">আজকের এক লাইন</div>
+      <input id="reflect-input" placeholder="আজ কেমন গেলো, এক লাইনে লেখো...">
+      <button class="btn-soft" id="btn-reflect" style="width:100%;">সেভ করো</button>
+      <div id="reflect-list" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="screen" id="screen-profile">
+    <div class="topbar"><div class="title" style="margin-bottom:0;">প্রোফাইল</div></div>
+    <div class="card">
+      <div class="eyebrow">লগ ইন করা আছে</div>
+      <div id="profile-email" style="font-weight:700; margin-bottom:14px;"></div>
+      <button class="btn-ghost" id="btn-logout">লগ আউট</button>
+    </div>
+
+    <div class="card">
+      <div class="settings-row" style="margin-bottom:16px;">
+        <div class="settings-label"><span class="settings-ic" id="ic-moon"></span> ডার্ক মোড</div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-dark">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="settings-row">
+        <div class="settings-label"><span class="settings-ic" id="ic-sound"></span> সাউন্ড এফেক্ট</div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-sound" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:10px;"><span class="settings-ic" id="ic-gear"></span> মিশন সেটিংস</div>
+      <div class="field">
+        <input id="settings-exam-name" placeholder=" ">
+        <label for="settings-exam-name">পরীক্ষার নাম</label>
+      </div>
+      <div class="field">
+        <input id="settings-batch" placeholder=" ">
+        <label for="settings-batch">ব্যাচ/সেশন</label>
+      </div>
+      <div class="field">
+        <input id="settings-exam-date" type="date" placeholder=" ">
+        <label for="settings-exam-date">পরীক্ষার তারিখ</label>
+      </div>
+      <button class="btn-primary" id="btn-save-settings"><span class="btn-label">সেভ করো</span></button>
+      <div id="settings-saved-msg" style="display:none; color:var(--good); font-size:13px; font-weight:700; margin-top:10px; text-align:center;">✓ সেভ হয়েছে</div>
+    </div>
+    <div class="card">
+      <div class="settings-row"><div class="settings-label">রিমাইন্ডার নোটিফিকেশন</div>
+        <label class="switch"><input type="checkbox" id="toggle-remind"><span class="slider"></span></label></div>
+      <div style="margin-top:12px;"><input type="time" id="remind-time" value="20:00" style="margin-bottom:0;"></div>
+      <div class="auth-sub" style="margin-top:8px;">প্রতিদিন এই সময়ে, আর পরীক্ষার ১০০/৫০/৩০/৭/১ দিন আগে। শুধু অ্যাপে কাজ করবে।</div>
+    </div>
+    <div class="card">
+      <div class="eyebrow" style="margin-bottom:10px;">ডেটা ব্যাকআপ</div>
+      <div class="pomo-row"><button class="btn-soft" id="btn-export">এক্সপোর্ট</button><button class="btn-soft" id="btn-import">ইমপোর্ট</button></div>
+    </div>
+  </div>
+
+  <div class="navbar" id="navbar" style="display:none;">
+    <div class="navitem active" data-screen="mission"><span class="ic" id="nav-ic-mission"></span>মিশন</div>
+    <div class="navitem" data-screen="routine"><span class="ic" id="nav-ic-routine"></span>রুটিন</div>
+    <div class="navitem" data-screen="classes"><span class="ic" id="nav-ic-classes"></span>ক্লাস</div>
+    <div class="navitem" data-screen="progress"><span class="ic" id="nav-ic-progress"></span>প্রোগ্রেস</div>
+    <div class="navitem" data-screen="profile"><span class="ic" id="nav-ic-profile"></span>প্রোফাইল</div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div class="confetti-layer" id="confetti-layer"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCsrir5U-Ty8TvV6fSBpwTC_XOBBuPoYa8",
+  authDomain: "study-mission.firebaseapp.com",
+  projectId: "study-mission",
+  storageBucket: "study-mission.firebasestorage.app",
+  messagingSenderId: "1030754630455",
+  appId: "1:1030754630455:web:9e8f5f52f125e871e638b2"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+const googleProvider = new firebase.auth.GoogleAuthProvider();
+
+let userData = null;
+let currentUid = null;
+let pendingName = null;
+let selectedExam = null;
+let selectedBatch = null;
+let currentSubjectIndex = null;
+let currentPartIndex = null;
+let dark = false;
+let soundOn = true;
+const NEGLECT_DAYS = 3;
+const RING_CIRCUMFERENCE = 219.9;
+const DETAIL_RING_CIRCUMFERENCE = 289.0;
+
+const PALETTE = [
+  {solid:'var(--c1)', soft:'var(--c1s)'},
+  {solid:'var(--c2)', soft:'var(--c2s)'},
+  {solid:'var(--c3)', soft:'var(--c3s)'},
+  {solid:'var(--c4)', soft:'var(--c4s)'},
+  {solid:'var(--c5)', soft:'var(--c5s)'},
+  {solid:'var(--c6)', soft:'var(--c6s)'}
+];
+
+const ICONS = {
+  target:`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>`,
+  map:`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2-6-2Z"/><path d="M9 3v16M15 5v16"/></svg>`,
+  calendar:`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>`,
+  chart:`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>`,
+  user:`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>`,
+  moon:`<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>`,
+  gear:`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>`,
+  eye:`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  eyeOff:`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.6a3 3 0 0 0 4.24 4.24M9.4 5.3A10.4 10.4 0 0 1 12 5c7 0 10.5 7 10.5 7a15.8 15.8 0 0 1-3.3 4.1M6.1 6.6C3.4 8.4 1.5 12 1.5 12s3.5 7 10.5 7a10.6 10.6 0 0 0 4.1-.8"/></svg>`,
+  check:`<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+  plus:`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+  chevronRight:`<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
+  book:`<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 0 2.5-2.5v-13Z"/></svg>`,
+  flame:`<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2c1 3-3 4-3 8a3 3 0 0 0 6 0c0-1-.5-2-.5-2 2 1 3.5 3.5 3.5 6a6 6 0 0 1-12 0c0-5 3-6 6-12Z"/></svg>`,
+  wave:`<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 1 0-4 0M14 10V4a2 2 0 1 0-4 0v2M10 10.5V6a2 2 0 1 0-4 0v9c0 3.3 2.7 6 6 6h2a6 6 0 0 0 6-6v-3.5a2 2 0 1 0-4 0"/></svg>`,
+  arrowLeft:`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m11 18-6-6 6-6M5 12h14"/></svg>`,
+  calendarSmall:`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>`,
+  trash:`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/><path d="M10 11v6M14 11v6"/></svg>`,
+  edit:`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></svg>`,
+  speaker:`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 5V4L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9 9 0 0 1 0 13"/></svg>`,
+  layers:`<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>`
+};
+
+const DYN_MESSAGES = [
+  {min:0,  t:"যাত্রা শুরু হোক", s:"প্রথম চ্যাপ্টারটা আজই শেষ করে ফেলো, বাকিটা সহজ হয়ে যাবে।"},
+  {min:20, t:"গতি পেয়ে গেছো!", s:"থামার সময় এখনো আসেনি, এভাবেই চালিয়ে যাও।"},
+  {min:40, t:"অর্ধেক পথ, পুরো এনার্জি", s:"এই স্পিডটাই ধরে রাখো, তুমি ঠিক পথে আছো।"},
+  {min:60, t:"তুমি এখন সিরিয়াস মুডে", s:"শেষটা এখান থেকে স্পষ্ট দেখা যাচ্ছে।"},
+  {min:80, t:"ফিনিশ লাইন দেখা যাচ্ছে!", s:"শেষ কয়েকটা ধাক্কায় পুরোটা শেষ করে ফেলো।"},
+  {min:99, t:"মিশন ক্লিয়ার!", s:"পুরো সিলেবাস শেষ — এবার রিভিশনে ফোকাস করো।"}
+];
+
+// ---------- Routine (phase plan + weekly structure) ----------
+const ROUTINE_PHASES = [
+  {name:'ফেজ ১ — Foundation', hours:'৪–৫ ঘণ্টা/দিন', start:'2026-08-24', end:'2026-10-15', dateLabel:'২৪ আগস্ট – ১৫ অক্টোবর · ~৮ সপ্তাহ', desc:'২-৩ দিন হালকা (২-৩ ঘণ্টা) শুরু করে ধাপে ধাপে উঠবি। বেসিক চ্যাপ্টার + habit building.'},
+  {name:'ফেজ ২ — Full Coverage', hours:'৬–৭ ঘণ্টা/দিন', start:'2026-10-16', end:'2026-12-31', dateLabel:'১৬ অক্টোবর – ৩১ ডিসেম্বর · ~১১ সপ্তাহ', desc:'বাকি পুরো সিলেবাস শেষ করা + Board question practice শুরু।'},
+  {name:'ফেজ ৩ — Revision Mode', hours:'৭–৮+ ঘণ্টা/দিন', start:'2027-01-01', end:'2027-02-27', dateLabel:'১ জানুয়ারি – ২৭ ফেব্রুয়ারি · ~৮ সপ্তাহ', desc:'Full revision + সাপ্তাহিক Mock Test + দুর্বল টপিক ফোকাস।'}
+];
+const ROUTINE_WEEK = [
+  {day:'শনি', checkpoint:false, tags:[{t:'Physics',c:'heavy'},{t:'ICT',c:'light'}]},
+  {day:'রবি', checkpoint:false, tags:[{t:'Bio / H.Math',c:'heavy'},{t:'Bangla',c:'light'}]},
+  {day:'সোম', checkpoint:false, tags:[{t:'Physics',c:'heavy'},{t:'English',c:'light'}]},
+  {day:'মঙ্গল', checkpoint:false, tags:[{t:'Chemistry',c:'heavy'},{t:'ICT',c:'light'}]},
+  {day:'বুধ', checkpoint:false, tags:[{t:'Bio / H.Math',c:'heavy'},{t:'Bangla',c:'light'}]},
+  {day:'বৃহঃ', checkpoint:false, tags:[,{t:'Chemistry',c:'heavy'},{t:'English',c:'light'}]},
+  {day:'শুক্র', checkpoint:true, tags:[{t:'রিভিশন',c:'checkpoint'},{t:'Mock Test / MCQ',c:'checkpoint'},{t:'৪র্থ subject',c:'checkpoint'}]}
+];
+
+// ---------- Sound Engine (synthesized, Samsung One UI-style SFX) ----------
+let audioCtx = null;
+function getAudioCtx(){
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch(e){ return null; }
+  }
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playTone(freq, duration, opts={}){
+  if(!soundOn) return;
+  const ctx = getAudioCtx();
+  if(!ctx) return;
+  const t0 = ctx.currentTime + (opts.delay || 0);
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = opts.type || 'sine';
+  osc.frequency.setValueAtTime(freq, t0);
+  if(opts.slideTo) osc.frequency.exponentialRampToValueAtTime(opts.slideTo, t0 + duration);
+  const vol = opts.vol !== undefined ? opts.vol : 0.08;
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.008);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(t0); osc.stop(t0 + duration + 0.03);
+}
+function sfxTap(){ playTone(720, 0.045, {type:'sine', vol:0.045}); }
+function sfxToggleOn(){ playTone(560, 0.06, {type:'sine', vol:0.06, slideTo:900}); }
+function sfxToggleOff(){ playTone(700, 0.06, {type:'sine', vol:0.05, slideTo:420}); }
+function sfxSuccess(){ playTone(740, 0.09, {type:'triangle', vol:0.075}); playTone(1120, 0.13, {type:'triangle', vol:0.075, delay:0.09}); }
+function sfxDelete(){ playTone(480, 0.12, {type:'sine', vol:0.06, slideTo:180}); }
+function sfxError(){ playTone(260, 0.09, {type:'square', vol:0.035}); playTone(220, 0.12, {type:'square', vol:0.035, delay:0.1}); }
+function sfxMilestone(){
+  playTone(660, 0.09, {type:'triangle', vol:0.085});
+  playTone(880, 0.09, {type:'triangle', vol:0.085, delay:0.09});
+  playTone(1320, 0.18, {type:'triangle', vol:0.085, delay:0.18});
+}
+// Delegated tap sound for common interactive elements — unlocks audio on first touch too
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('button, .chip, .add-card, .subject-card, .part-card, .icon-btn, .icon-btn-sm, .navitem, .link, .hero-countdown');
+  if(el) sfxTap();
+}, true);
+
+// ---------- Static icon injection ----------
+function injectStaticIcons(){
+  document.querySelectorAll('.logo-mark').forEach(el => { el.textContent = '🎯'; el.style.fontSize = '30px'; });
+  document.querySelectorAll('.back-btn').forEach(el => el.innerHTML = ICONS.arrowLeft);
+  const navIcons = {'nav-ic-mission':ICONS.map, 'nav-ic-routine':ICONS.layers, 'nav-ic-classes':ICONS.calendar, 'nav-ic-progress':ICONS.chart, 'nav-ic-profile':ICONS.user};
+  Object.keys(navIcons).forEach(id => { const el = document.getElementById(id); if(el) el.innerHTML = navIcons[id]; });
+  const icMoon = document.getElementById('ic-moon'); if(icMoon) icMoon.innerHTML = ICONS.moon;
+  const icGear = document.getElementById('ic-gear'); if(icGear) icGear.innerHTML = ICONS.gear;
+  const icSound = document.getElementById('ic-sound'); if(icSound) icSound.innerHTML = ICONS.speaker;
+  document.querySelectorAll('.eye-toggle').forEach(el => el.innerHTML = ICONS.eye);
+  document.querySelectorAll('.add-ic').forEach(el => el.innerHTML = ICONS.plus);
+  const detailIcon = document.getElementById('detail-icon'); if(detailIcon) detailIcon.innerHTML = ICONS.book;
+  const delSubj = document.getElementById('btn-delete-subject'); if(delSubj) delSubj.innerHTML = ICONS.trash;
+  const partIcon = document.getElementById('part-detail-icon'); if(partIcon) partIcon.innerHTML = ICONS.layers;
+  const delPart = document.getElementById('btn-delete-part'); if(delPart) delPart.innerHTML = ICONS.trash;
+  const editPart = document.getElementById('btn-edit-part'); if(editPart) editPart.innerHTML = ICONS.edit;
+}
+injectStaticIcons();
+
+// ---------- Friendly errors ----------
+function friendlyAuthError(e){
+  const code = e && e.code ? e.code : '';
+  const map = {
+    'auth/invalid-email': 'ইমেইলটা ঠিক লাগছে না, আরেকবার দেখো।',
+    'auth/user-not-found': 'এই ইমেইলে কোনো অ্যাকাউন্ট নেই — সাইন আপ করতে চাও?',
+    'auth/wrong-password': 'পাসওয়ার্ডটা মিলছে না, আরেকবার চেষ্টা করো।',
+    'auth/invalid-credential': 'ইমেইল বা পাসওয়ার্ড ঠিক নেই, আরেকবার দেখো।',
+    'auth/email-already-in-use': 'এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে — লগ ইন করে দেখো।',
+    'auth/weak-password': 'পাসওয়ার্ডটা আরেকটু শক্তিশালী করো (কমপক্ষে ৬ ক্যারেক্টার)।',
+    'auth/too-many-requests': 'অনেকবার চেষ্টা হয়ে গেছে, একটু পর আবার চেষ্টা করো।',
+    'auth/network-request-failed': 'ইন্টারনেট কানেকশনে সমস্যা হচ্ছে, চেক করে আবার চেষ্টা করো।',
+    'auth/popup-closed-by-user': 'Google পপ-আপ বন্ধ হয়ে গিয়েছিলো, আবার চেষ্টা করো।',
+    'auth/cancelled-popup-request': 'আগের চেষ্টাটা এখনও চলছিলো, আবার একবার চাপো।',
+    'auth/popup-blocked': 'ব্রাউজার পপ-আপ ব্লক করেছে — পপ-আপ অনুমতি দিয়ে আবার চেষ্টা করো।'
+  };
+  return map[code] || (e && e.message ? e.message : 'কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করো।');
+}
+function showBanner(id, text){ const el = document.getElementById(id); el.textContent = text; el.style.display = 'block'; if(id.includes('banner') && !id.includes('success')) sfxError(); }
+function hideBanner(id){ document.getElementById(id).style.display = 'none'; }
+function setLoading(btnId, loading){
+  const btn = document.getElementById(btnId);
+  btn.disabled = loading;
+  btn.querySelector('.btn-label').style.opacity = loading ? '0' : '1';
+  const sp = btn.querySelector('.btn-spinner');
+  if(sp) sp.style.display = loading ? 'inline-block' : 'none';
+}
+
+// ---------- Navigation ----------
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  document.querySelectorAll('.navitem').forEach(n => n.classList.toggle('active', n.dataset.screen === name));
+}
+document.querySelectorAll('.navitem').forEach(item => { item.onclick = () => { showScreen(item.dataset.screen); renderAll(); }; });
+document.querySelectorAll('[data-back]').forEach(el => { el.onclick = () => showScreen(el.dataset.back); });
+document.getElementById('btn-go-signup').onclick = () => showScreen('signup');
+document.getElementById('btn-go-login').onclick = () => showScreen('login');
+document.getElementById('link-go-signup').onclick = () => showScreen('signup');
+document.getElementById('link-go-login').onclick = () => showScreen('login');
+document.getElementById('link-forgot').onclick = () => showScreen('forgot');
+document.getElementById('btn-back-detail').onclick = () => { showScreen('mission'); renderMission(); renderReminder(); renderDynMsg(); };
+document.getElementById('btn-delete-subject').onclick = async () => {
+  const subj = userData.subjects[currentSubjectIndex];
+  if(!subj) return;
+  if(!confirm(`"${subj.name}" ডিলিট করবে? এর ভেতরের সব চ্যাপ্টারও মুছে যাবে।`)) return;
+  userData.subjects.splice(currentSubjectIndex, 1);
+  sfxDelete();
+  await saveUserData();
+  showScreen('mission');
+  renderMission(); renderReminder(); renderDynMsg(); renderHero(); renderProgress();
+};
+
+document.querySelectorAll('.eye-toggle').forEach(eye => {
+  eye.onclick = () => {
+    const input = document.getElementById(eye.dataset.target);
+    input.type = input.type === 'password' ? 'text' : 'password';
+    eye.innerHTML = input.type === 'password' ? ICONS.eye : ICONS.eyeOff;
+  };
+});
+
+document.getElementById('signup-pass').addEventListener('input', (e) => {
+  const val = e.target.value;
+  let score = 0;
+  if(val.length >= 6) score++;
+  if(val.length >= 10) score++;
+  if(/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+  if(/[0-9]/.test(val)) score++;
+  if(/[^A-Za-z0-9]/.test(val)) score++;
+  const fill = document.getElementById('strength-fill');
+  const text = document.getElementById('strength-text');
+  if(val.length === 0){ fill.style.width='0%'; text.textContent=''; return; }
+  const pct = Math.min(100, score * 22);
+  fill.style.width = pct + '%';
+  if(score <= 1){ fill.style.background = 'var(--warn)'; text.textContent = 'দুর্বল'; }
+  else if(score <= 3){ fill.style.background = 'var(--amber)'; text.textContent = 'মোটামুটি'; }
+  else { fill.style.background = 'var(--good)'; text.textContent = 'শক্তিশালী'; }
+});
+
+// ---------- Auth actions ----------
+document.getElementById('btn-do-login').onclick = async () => {
+  hideBanner('login-banner');
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  if(!email || !pass){ showBanner('login-banner', 'ইমেইল ও পাসওয়ার্ড দুটোই দাও।'); return; }
+  setLoading('btn-do-login', true);
+  try{ await auth.signInWithEmailAndPassword(email, pass); }
+  catch(e){ showBanner('login-banner', friendlyAuthError(e)); }
+  finally{ setLoading('btn-do-login', false); }
+};
+
+document.getElementById('btn-do-signup').onclick = async () => {
+  hideBanner('signup-banner');
+  const name = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const pass = document.getElementById('signup-pass').value;
+  const terms = document.getElementById('signup-terms').checked;
+  if(!name || !email || !pass){ showBanner('signup-banner', 'সব ঘর পূরণ করো।'); return; }
+  if(pass.length < 6){ showBanner('signup-banner', 'পাসওয়ার্ড কমপক্ষে ৬ ক্যারেক্টার হতে হবে।'); return; }
+  if(!terms){ showBanner('signup-banner', 'চালিয়ে যেতে শর্তাবলীতে সম্মত হতে হবে।'); return; }
+  setLoading('btn-do-signup', true);
+  pendingName = name;
+  try{ await auth.createUserWithEmailAndPassword(email, pass); }
+  catch(e){ showBanner('signup-banner', friendlyAuthError(e)); pendingName = null; }
+  finally{ setLoading('btn-do-signup', false); }
+};
+
+async function doGoogle(bannerId){
+  hideBanner(bannerId);
+  try{
+    const cap = window.Capacitor;
+    let result;
+    if(cap && cap.isNativePlatform && cap.isNativePlatform()){
+      const r = await cap.Plugins.FirebaseAuthentication.signInWithGoogle();
+      const cred = firebase.auth.GoogleAuthProvider.credential(r.credential.idToken);
+      result = await auth.signInWithCredential(cred);
+    } else {
+      result = await auth.signInWithPopup(googleProvider);
+    }
+    if(result.user) pendingName = result.user.displayName || null;
+  }catch(e){ showBanner(bannerId, friendlyAuthError(e)); }
+}
+document.getElementById('btn-do-google').onclick = () => doGoogle('login-banner');
+document.getElementById('btn-do-google-signup').onclick = () => doGoogle('signup-banner');
+
+document.getElementById('btn-do-forgot').onclick = async () => {
+  hideBanner('forgot-banner');
+  document.getElementById('forgot-success').style.display = 'none';
+  const email = document.getElementById('forgot-email').value.trim();
+  if(!email){ showBanner('forgot-banner', 'ইমেইল দাও।'); return; }
+  setLoading('btn-do-forgot', true);
+  try{
+    await auth.sendPasswordResetEmail(email);
+    const s = document.getElementById('forgot-success');
+    s.textContent = 'রিসেট লিংক পাঠানো হয়েছে — ইমেইল চেক করো।';
+    s.style.display = 'block';
+  }catch(e){ showBanner('forgot-banner', friendlyAuthError(e)); }
+  finally{ setLoading('btn-do-forgot', false); }
+};
+
+document.getElementById('btn-logout').onclick = () => auth.signOut();
+
+auth.onAuthStateChanged(async (user) => {
+  if(user){
+    currentUid = user.uid;
+    document.getElementById('profile-email').textContent = user.email || 'Google অ্যাকাউন্ট';
+    await loadUserData();
+  } else {
+    currentUid = null; userData = null;
+    document.getElementById('navbar').style.display = 'none';
+    showScreen('welcome');
+  }
+});
+
+// ---------- Data ----------
+async function loadUserData(){
+  try{
+    const ref = db.collection('users').doc(currentUid);
+    const snap = navigator.onLine ? await ref.get().catch(()=>ref.get({source:'cache'})) : await ref.get({source:'cache'});
+    if(!snap.exists || !snap.data().onboarded){
+      showScreen('onboard');
+    } else {
+      userData = snap.data();
+      if(!userData.subjects) userData.subjects = [];
+      if(!userData.classes) userData.classes = [];
+      if(!userData.reflections) userData.reflections = [];
+      if(!userData.streak) userData.streak = 0;
+      // Migration: ensure every subject has hasParts/parts fields (Part/Ongsho system)
+      userData.subjects.forEach(s => {
+        if(typeof s.hasParts !== 'boolean') s.hasParts = false;
+        if(!Array.isArray(s.parts)) s.parts = [];
+        if(!Array.isArray(s.chapters)) s.chapters = [];
+      });
+      dark = userData.theme === 'dark';
+      soundOn = userData.soundOn !== false;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.getElementById('navbar').style.display = 'flex';
+      showScreen('mission');
+      renderAll();
+    }
+  }catch(e){
+    console.error('loadUserData failed:', e);
+    showScreen('login');
+    showBanner('login-banner', 'ডেটা লোড করতে সমস্যা হয়েছে: ' + friendlyAuthError(e));
+  }
+}
+function saveUserData(){
+  // does not wait for the server: saves locally at once, syncs when online
+  db.collection('users').doc(currentUid).set(userData, {merge:true}).catch(e=>{ console.error('saveUserData failed:', e); alert('সেভ করতে সমস্যা হয়েছে: ' + friendlyAuthError(e)); });
+  return Promise.resolve();
+}
+
+// ---------- Onboarding ----------
+function getYearChips(){
+  const y = new Date().getFullYear();
+  return [String(y), String(y+1), String(y+2), String(y+3)];
+}
+function renderBatchOptions(examType){
+  const chipRow = document.getElementById('batch-chips');
+  const customField = document.getElementById('batch-custom-field');
+  chipRow.innerHTML = '';
+  selectedBatch = null;
+  document.getElementById('batch-custom-input').value = '';
+  if(examType === 'HSC' || examType === 'SSC'){
+    chipRow.style.display = 'flex';
+    customField.style.display = 'none';
+    getYearChips().forEach(y => {
+      const c = document.createElement('div');
+      c.className = 'chip'; c.textContent = y;
+      c.onclick = () => {
+        chipRow.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));
+        c.classList.add('sel'); selectedBatch = y; customField.style.display = 'none';
+      };
+      chipRow.appendChild(c);
+    });
+    const other = document.createElement('div');
+    other.className = 'chip'; other.textContent = 'নিজে লিখো';
+    other.onclick = () => {
+      chipRow.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));
+      other.classList.add('sel'); selectedBatch = null; customField.style.display = 'block';
+      document.getElementById('batch-custom-input').focus();
+    };
+    chipRow.appendChild(other);
+  } else {
+    chipRow.style.display = 'none';
+    customField.style.display = 'block';
+  }
+}
+document.querySelectorAll('#exam-chips .chip').forEach(chip => {
+  chip.onclick = () => {
+    document.querySelectorAll('#exam-chips .chip').forEach(c=>c.classList.remove('sel'));
+    chip.classList.add('sel');
+    selectedExam = chip.dataset.v;
+    if(!document.getElementById('exam-name').value){
+      document.getElementById('exam-name').value = selectedExam === 'Custom' ? '' : selectedExam;
+    }
+    document.getElementById('onboard-step-label').textContent = 'ধাপ ২ — ব্যাচ ও পরীক্ষার তথ্য দাও';
+    renderBatchOptions(selectedExam);
+    document.getElementById('batch-reveal').style.display = 'block';
+    document.getElementById('onboard-details').style.display = 'block';
+  };
+});
+
+document.getElementById('btn-onboard-done').onclick = async () => {
+  const finalBatch = selectedBatch || document.getElementById('batch-custom-input').value.trim() || '';
+  userData = {
+    onboarded: true,
+    name: pendingName || null,
+    examType: selectedExam || 'Custom',
+    examName: document.getElementById('exam-name').value.trim() || 'আমার মিশন',
+    batch: finalBatch,
+    examDate: document.getElementById('exam-date').value || null,
+    theme: 'light',
+    soundOn: true,
+    subjects: [], classes: [], reflections: [], streak: 0, lastActiveDate: null
+  };
+  soundOn = true;
+  await saveUserData();
+  document.getElementById('navbar').style.display = 'flex';
+  showScreen('mission');
+  renderAll();
+};
+
+// ---------- Theme ----------
+document.getElementById('toggle-dark').onchange = async (e) => {
+  dark = e.target.checked;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  if(userData){ userData.theme = dark ? 'dark' : 'light'; await saveUserData(); }
+};
+document.getElementById('toggle-sound').onchange = async (e) => {
+  soundOn = e.target.checked;
+  if(soundOn) sfxToggleOn(); else sfxToggleOff();
+  if(userData){ userData.soundOn = soundOn; await saveUserData(); }
+};
+
+// ---------- Helpers ----------
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function escapeHtml(s){ const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function subjectAllChapters(subj){
+  if(subj.hasParts) return (subj.parts||[]).flatMap(p => p.chapters||[]);
+  return subj.chapters || [];
+}
+function subjectChapterCount(subj){ return subjectAllChapters(subj).length; }
+function allChapters(){
+  let arr = [];
+  (userData.subjects||[]).forEach(s => subjectAllChapters(s).forEach(c => arr.push({...c, subject:s.name})));
+  return arr;
+}
+function subjectProgress(subj){
+  const chs = subjectAllChapters(subj);
+  if(chs.length === 0) return 0;
+  return Math.round((chs.filter(c=>c.done).length/chs.length)*100);
+}
+function partProgress(part){
+  const chs = part.chapters || [];
+  if(chs.length === 0) return 0;
+  return Math.round((chs.filter(c=>c.done).length/chs.length)*100);
+}
+function overallProgress(){
+  const chs = allChapters();
+  if(chs.length === 0) return 0;
+  return Math.round((chs.filter(c=>c.done).length/chs.length)*100);
+}
+function daysSinceTouched(subj){
+  const chs = subjectAllChapters(subj).filter(c=>c.doneAt);
+  if(chs.length === 0) return null;
+  const latest = chs.reduce((max,c) => new Date(c.doneAt) > max ? new Date(c.doneAt) : max, new Date(0));
+  return Math.floor((new Date() - latest) / (1000*60*60*24));
+}
+function subjectColor(idx){ return PALETTE[idx % PALETTE.length]; }
+
+// ---------- Render orchestration ----------
+function renderAll(){
+  if(!userData) return;
+  renderDynMsg();
+  renderReminder();
+  renderMission();
+  renderClasses();
+  renderRoutine();
+  renderProgress();
+  renderHero();
+  renderSettingsForm();
+}
+
+function renderHero(){
+  const p = overallProgress();
+  const ring = document.getElementById('ring-progress');
+  const offset = RING_CIRCUMFERENCE * (1 - p/100);
+  ring.style.strokeDashoffset = offset;
+  document.getElementById('ring-center-text').textContent = p + '%';
+
+  const daysEl = document.getElementById('hero-days');
+  const lineEl = document.getElementById('hero-line');
+  const nameEl = document.getElementById('hero-examname');
+  nameEl.textContent = [userData.examName, userData.batch].filter(Boolean).join(' · ');
+
+  if(userData.examDate){
+    const days = Math.ceil((new Date(userData.examDate) - new Date())/(1000*60*60*24));
+    daysEl.classList.remove('urgency-safe','urgency-soon','urgency-critical');
+    if(days > 0){
+      daysEl.textContent = `আর ${days} দিন বাকি`;
+      if(days > 90){ daysEl.classList.add('urgency-safe'); lineEl.textContent = 'সময় আছে হাতে — একটা স্টেডি রুটিন বানিয়ে শুরু করে দাও।'; }
+      else if(days > 30){ daysEl.classList.add('urgency-soon'); lineEl.textContent = 'সময় কমে আসছে — প্রতিদিনের রুটিনটা এখনই শক্ত করো।'; }
+      else { daysEl.classList.add('urgency-critical'); lineEl.textContent = 'একদম কাছে চলে এসেছে! আজকের দিনটাও কাজে লাগাও।'; }
+    } else {
+      daysEl.textContent = 'পরীক্ষা এসে গেছে!';
+      daysEl.classList.add('urgency-critical');
+      lineEl.textContent = 'শেষ মুহূর্তে রিভিশনে মন দাও, তুমি পারবে।';
+    }
+  } else {
+    daysEl.textContent = '— দিন বাকি';
+    daysEl.classList.remove('urgency-safe','urgency-soon','urgency-critical');
+    lineEl.textContent = 'প্রোফাইল থেকে পরীক্ষার তারিখ যোগ করলে এখানে লাইভ কাউন্টডাউন দেখাবে।';
+  }
+}
+document.getElementById('hero-countdown').onclick = () => { showScreen('profile'); };
+
+function renderDynMsg(){
+  const p = overallProgress();
+  let msg = DYN_MESSAGES[0];
+  for(const m of DYN_MESSAGES){ if(p >= m.min) msg = m; }
+  document.querySelector('#dyn-msg .t').textContent = msg.t;
+  document.querySelector('#dyn-msg .s').textContent = msg.s + ` (মোট প্রোগ্রেস: ${p}%)`;
+}
+
+function renderReminder(){
+  const holder = document.getElementById('reminder-holder');
+  const subs = userData.subjects || [];
+  const neglected = subs.filter(s => (s.chapters||[]).length > 0 && subjectProgress(s) < 100 && (daysSinceTouched(s) === null || daysSinceTouched(s) >= NEGLECT_DAYS));
+  if(neglected.length === 0){ holder.innerHTML = ''; return; }
+  const names = neglected.map(s=>s.name).join(', ');
+  holder.innerHTML = `<div class="reminder-banner"><span style="flex-shrink:0; display:flex;">${ICONS.wave}</span><span>${escapeHtml(names)} — কয়েকদিন ধরে ছোঁয়া হয়নি, আজ একটু সময় দাও।</span></div>`;
+}
+
+// ---------- Mission (collapsed subject cards) ----------
+function renderMission(){
+  const wrap = document.getElementById('mission-path');
+  wrap.innerHTML = '';
+  const subs = userData.subjects || [];
+  if(subs.length === 0){
+    wrap.innerHTML = `<div class="card empty-state"><span class="es-emoji">🗺️</span><span class="es-text">এখনো কোনো সাবজেক্ট নেই — নিচে থেকে প্রথমটা যোগ করে মিশন শুরু করো।</span></div>`;
+  } else {
+    let firstIncompleteFound = false;
+    subs.forEach((subj, si) => {
+      const prog = subjectProgress(subj);
+      const chCount = subjectChapterCount(subj);
+      const isDone = prog === 100 && chCount > 0;
+      const isCurrent = !isDone && !firstIncompleteFound;
+      if(!isDone) firstIncompleteFound = true;
+      const dst = daysSinceTouched(subj);
+      const healthClass = (dst === null || dst >= NEGLECT_DAYS) && chCount>0 ? 'health-warn' : 'health-good';
+      const healthText = chCount === 0 ? (subj.hasParts ? 'এখনো Part/চ্যাপ্টার যোগ হয়নি' : 'এখনো চ্যাপ্টার যোগ হয়নি') :
+        dst === null ? 'এখনো শুরু হয়নি' : dst === 0 ? 'আজই পড়া হয়েছে' : `${dst} দিন আগে পড়া হয়েছিলো`;
+      const color = subjectColor(subj.colorIdx || 0);
+      const countLabel = subj.hasParts ? `${(subj.parts||[]).length} Part · ${chCount} চ্যাপ্টার` : `${chCount} চ্যাপ্টার`;
+
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+      stage.innerHTML = `
+        <div class="node-col">
+          <div class="node ${isDone?'done':''} ${isCurrent?'current':''}">${isDone?ICONS.check:(si+1)}</div>
+          ${si < subs.length-1 ? `<div class="stem ${isDone?'done':''}"></div>` : ''}
+        </div>
+        <div class="stage-body">
+          <div class="card subject-card" data-si="${si}">
+            <div class="subject-icon-chip" style="background:${color.solid};">${ICONS.book}</div>
+            <div class="subject-main">
+              <div class="subj-name">${escapeHtml(subj.name)}</div>
+              <div class="subj-meta"><span class="health-dot ${healthClass}"></span>${countLabel} · ${prog}% · ${healthText}</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${prog}%; background:${color.solid};"></div></div>
+            </div>
+            <div class="subject-chevron">${ICONS.chevronRight}</div>
+          </div>
+        </div>
+      `;
+      wrap.appendChild(stage);
+    });
+  }
+  const addCard = document.createElement('div');
+  addCard.className = 'add-card';
+  addCard.innerHTML = `<span class="add-ic">${ICONS.plus}</span><span>সাবজেক্ট যোগ করো</span>`;
+  addCard.onclick = openAddSubjectModal;
+  wrap.appendChild(addCard);
+
+  wrap.querySelectorAll('.subject-card').forEach(card => {
+    card.onclick = () => openSubjectDetail(parseInt(card.dataset.si));
+  });
+}
+
+// ---------- Subject Detail ----------
+function openSubjectDetail(si){
+  currentSubjectIndex = si;
+  showScreen('subject-detail');
+  renderSubjectDetail();
+}
+function renderSubjectDetail(){
+  const subj = userData.subjects[currentSubjectIndex];
+  const prog = subjectProgress(subj);
+  const chs = subjectAllChapters(subj);
+  const doneCount = chs.filter(c=>c.done).length;
+  const total = chs.length;
+  const color = subjectColor(subj.colorIdx || 0);
+
+  document.getElementById('detail-name').textContent = subj.name;
+  document.getElementById('detail-header').style.background = `linear-gradient(135deg, ${color.solid}, var(--primary))`;
+  const ring = document.getElementById('detail-ring-progress');
+  ring.style.strokeDashoffset = DETAIL_RING_CIRCUMFERENCE * (1 - prog/100);
+  document.getElementById('detail-ring-center').textContent = prog + '%';
+  document.getElementById('detail-stats-line').textContent = total === 0 ? (subj.hasParts ? 'এখনো কোনো Part যোগ হয়নি' : 'এখনো কোনো চ্যাপ্টার যোগ হয়নি') : `${doneCount} টা শেষ · ${total-doneCount} টা বাকি · মোট ${total} টা`;
+
+  const addLabel = document.getElementById('add-chapter-card-label');
+  addLabel.textContent = subj.hasParts ? 'Part যোগ করো' : 'চ্যাপ্টার যোগ করো';
+
+  const holder = document.getElementById('detail-chapters');
+
+  if(subj.hasParts){
+    const parts = subj.parts || [];
+    if(parts.length === 0){
+      holder.innerHTML = `<div class="card empty-state"><span class="es-emoji">📚</span><span class="es-text">এই সাবজেক্টে এখনো কোনো Part/অংশ নেই।😒</span></div>`;
+      return;
+    }
+    holder.innerHTML = `<div class="card" id="part-list-card"></div>`;
+    const listCard = document.getElementById('part-list-card');
+    parts.forEach((part, pi) => {
+      const pprog = partProgress(part);
+      const pcount = (part.chapters||[]).length;
+      const row = document.createElement('div');
+      row.className = 'part-card';
+      row.dataset.pi = pi;
+      row.innerHTML = `
+        <div class="part-icon-chip" style="background:${color.solid};">${pprog}%</div>
+        <div class="part-main">
+          <div class="part-name">${escapeHtml(part.name)}</div>
+          <div class="part-meta">${pcount === 0 ? 'চ্যাপ্টার নেই' : `${pcount} চ্যাপ্টার · ${pprog}%`}</div>
+          <div class="part-progress-bar"><div class="part-progress-fill" style="width:${pprog}%; background:${color.solid};"></div></div>
+        </div>
+        <div class="subject-chevron">${ICONS.chevronRight}</div>
+      `;
+      listCard.appendChild(row);
+    });
+    listCard.querySelectorAll('.part-card').forEach(card => {
+      card.onclick = () => openPartDetail(currentSubjectIndex, parseInt(card.dataset.pi));
+    });
+    return;
+  }
+
+  // Flat chapter list (no Parts)
+  if(total === 0){
+    holder.innerHTML = `<div class="card empty-state"><span class="es-emoji">📖</span><span class="es-text">নিচে থেকে প্রথম চ্যাপ্টারটা যোগ করো।</span></div>`;
+  } else {
+    holder.innerHTML = `<div class="card" id="chapter-list-card"></div>`;
+    const listCard = document.getElementById('chapter-list-card');
+    subj.chapters.forEach((ch, ci) => {
+      const row = document.createElement('div');
+      row.className = 'chapter-row';
+      row.innerHTML = `<div class="checkbox ${ch.done?'on':''}" data-ci="${ci}">${ch.done?ICONS.check:''}</div>
+        <div class="chapter-text ${ch.done?'on':''}">${escapeHtml(ch.name)}</div>
+        <div class="row-delete" data-delci="${ci}">${ICONS.trash}</div>`;
+      listCard.appendChild(row);
+    });
+    listCard.querySelectorAll('.checkbox').forEach(cb => {
+      cb.onclick = () => { cb.classList.add('pop'); toggleChapter(currentSubjectIndex, parseInt(cb.dataset.ci)); };
+    });
+    listCard.querySelectorAll('.row-delete').forEach(btn => {
+      btn.onclick = async (e) => {
+        e.stopPropagation();
+        const ci = parseInt(btn.dataset.delci);
+        const ch = userData.subjects[currentSubjectIndex].chapters[ci];
+        if(!confirm(`"${ch.name}" চ্যাপ্টারটা ডিলিট করবে?`)) return;
+        userData.subjects[currentSubjectIndex].chapters.splice(ci, 1);
+        sfxDelete();
+        await saveUserData();
+        renderSubjectDetail();
+        renderMission();
+        renderProgress();
+      };
+    });
+  }
+}
+
+async function toggleChapter(si, ci){
+  const ch = userData.subjects[si].chapters[ci];
+  ch.done = !ch.done;
+  ch.doneAt = ch.done ? new Date().toISOString() : null;
+  if(ch.done){ updateStreak(); fireConfetti(); sfxSuccess(); if(subjectProgress(userData.subjects[si]) === 100) sfxMilestone(); }
+  await saveUserData();
+  renderSubjectDetail();
+  renderProgress();
+}
+
+// ---------- Part  Detail ----------
+function openPartDetail(si, pi){
+  currentSubjectIndex = si;
+  currentPartIndex = pi;
+  showScreen('part-detail');
+  renderPartDetail();
+}
+document.getElementById('btn-back-part-detail').onclick = () => { showScreen('subject-detail'); renderSubjectDetail(); };
+
+function renderPartDetail(){
+  const subj = userData.subjects[currentSubjectIndex];
+  const part = subj.parts[currentPartIndex];
+  const prog = partProgress(part);
+  const chs = part.chapters || [];
+  const doneCount = chs.filter(c=>c.done).length;
+  const total = chs.length;
+  const color = subjectColor(subj.colorIdx || 0);
+
+  document.getElementById('part-detail-name').textContent = part.name;
+  document.getElementById('part-detail-header').style.background = `linear-gradient(135deg, ${color.solid}, var(--primary))`;
+  const ring = document.getElementById('part-detail-ring-progress');
+  ring.style.strokeDashoffset = DETAIL_RING_CIRCUMFERENCE * (1 - prog/100);
+  document.getElementById('part-detail-ring-center').textContent = prog + '%';
+  document.getElementById('part-detail-stats-line').textContent = total === 0 ? 'এখনো কোনো চ্যাপ্টার যোগ হয়নি' : `${doneCount} টা শেষ · ${total-doneCount} টা বাকি · মোট ${total} টা`;
+
+  const holder = document.getElementById('part-chapters');
+  if(total === 0){
+    holder.innerHTML = `<div class="card empty-state"><span class="es-emoji">📖</span><span class="es-text">নিচে থেকে এই Part-এর প্রথম চ্যাপ্টারটা যোগ করো।</span></div>`;
+  } else {
+    holder.innerHTML = `<div class="card" id="part-chapter-list-card"></div>`;
+    const listCard = document.getElementById('part-chapter-list-card');
+    chs.forEach((ch, ci) => {
+      const row = document.createElement('div');
+      row.className = 'chapter-row';
+      row.innerHTML = `<div class="checkbox ${ch.done?'on':''}" data-ci="${ci}">${ch.done?ICONS.check:''}</div>
+        <div class="chapter-text ${ch.done?'on':''}">${escapeHtml(ch.name)}</div>
+        <div class="row-delete" data-delci="${ci}">${ICONS.trash}</div>`;
+      listCard.appendChild(row);
+    });
+    listCard.querySelectorAll('.checkbox').forEach(cb => {
+      cb.onclick = () => { cb.classList.add('pop'); toggleChapterInPart(currentSubjectIndex, currentPartIndex, parseInt(cb.dataset.ci)); };
+    });
+    listCard.querySelectorAll('.row-delete').forEach(btn => {
+      btn.onclick = async (e) => {
+        e.stopPropagation();
+        const ci = parseInt(btn.dataset.delci);
+        const ch = userData.subjects[currentSubjectIndex].parts[currentPartIndex].chapters[ci];
+        if(!confirm(`"${ch.name}" চ্যাপ্টারটা ডিলিট করবে?`)) return;
+        userData.subjects[currentSubjectIndex].parts[currentPartIndex].chapters.splice(ci, 1);
+        sfxDelete();
+        await saveUserData();
+        renderPartDetail();
+        renderSubjectDetail();
+        renderMission();
+        renderProgress();
+      };
+    });
+  }
+}
+
+async function toggleChapterInPart(si, pi, ci){
+  const ch = userData.subjects[si].parts[pi].chapters[ci];
+  ch.done = !ch.done;
+  ch.doneAt = ch.done ? new Date().toISOString() : null;
+  if(ch.done){
+    updateStreak(); fireConfetti(); sfxSuccess();
+    if(partProgress(userData.subjects[si].parts[pi]) === 100) sfxMilestone();
+  }
+  await saveUserData();
+  renderPartDetail();
+  renderProgress();
+}
+
+document.getElementById('add-partchapter-card').onclick = () => {
+  const body = document.getElementById('modal-body');
+  const subj = userData.subjects[currentSubjectIndex];
+  const part = subj.parts[currentPartIndex];
+  body.innerHTML = `
+    <div class="modal-icon-head">${ICONS.plus}</div>
+    <div class="title" style="font-size:19px;">নতুন চ্যাপ্টার</div>
+    <div class="eyebrow" style="margin-bottom:10px;">${escapeHtml(subj.name)} · ${escapeHtml(part.name)}</div>
+    <div class="field">
+      <textarea id="new-pch-name" placeholder=" "></textarea>
+      <label for="new-pch-name">চ্যাপ্টারের নাম (প্রতি লাইনে একটা)</label>
+    </div>
+    <button class="btn-primary" id="save-pch"><span class="btn-label">যোগ করো</span></button>
+  `;
+  document.getElementById('modal-bg').classList.add('show');
+  setTimeout(()=>document.getElementById('new-pch-name').focus(), 150);
+  document.getElementById('save-pch').onclick = async () => {
+    const names = parseLines(document.getElementById('new-pch-name').value);
+    if(!names.length) return;
+    names.forEach(name=>userData.subjects[currentSubjectIndex].parts[currentPartIndex].chapters.push({name, done:false, doneAt:null}));
+    sfxSuccess();
+    await saveUserData();
+    closeModal();
+    renderPartDetail();
+    renderSubjectDetail();
+  };
+};
+
+function openAddPartModal(si){
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <div class="modal-icon-head">${ICONS.layers}</div>
+    <div class="title" style="font-size:19px;">নতুন Part/অংশ</div>
+    <div class="field">
+      <input id="new-part-name" placeholder=" ">
+      <label for="new-part-name">Part-এর নাম (যেমন: ১ম পত্র, গদ্য)</label>
+    </div>
+    <button class="btn-primary" id="save-part"><span class="btn-label">যোগ করো</span></button>
+  `;
+  document.getElementById('modal-bg').classList.add('show');
+  setTimeout(()=>document.getElementById('new-part-name').focus(), 150);
+  document.getElementById('save-part').onclick = async () => {
+    const name = document.getElementById('new-part-name').value.trim();
+    if(!name){ sfxError(); return; }
+    userData.subjects[si].parts = userData.subjects[si].parts || [];
+    userData.subjects[si].parts.push({name, chapters:[]});
+    sfxSuccess();
+    await saveUserData();
+    closeModal();
+    renderSubjectDetail();
+    renderMission();
+  };
+}
+
+function openEditPartModal(si, pi){
+  const body = document.getElementById('modal-body');
+  const part = userData.subjects[si].parts[pi];
+  body.innerHTML = `
+    <div class="modal-icon-head">${ICONS.edit}</div>
+    <div class="title" style="font-size:19px;">Part-এর নাম বদলাও</div>
+    <div class="field">
+      <input id="edit-part-name" placeholder=" " value="${escapeHtml(part.name)}">
+      <label for="edit-part-name">Part-এর নাম</label>
+    </div>
+    <button class="btn-primary" id="save-edit-part"><span class="btn-label">সেভ করো</span></button>
+  `;
+  document.getElementById('modal-bg').classList.add('show');
+  const input = document.getElementById('edit-part-name');
+  setTimeout(()=>{ input.focus(); input.dispatchEvent(new Event('input')); }, 150);
+  document.getElementById('save-edit-part').onclick = async () => {
+    const name = input.value.trim();
+    if(!name){ sfxError(); return; }
+    userData.subjects[si].parts[pi].name = name;
+    sfxSuccess();
+    await saveUserData();
+    closeModal();
+    renderPartDetail();
+    renderSubjectDetail();
+  };
+}
+
+document.getElementById('btn-edit-part').onclick = () => openEditPartModal(currentSubjectIndex, currentPartIndex);
+document.getElementById('btn-delete-part').onclick = async () => {
+  const subj = userData.subjects[currentSubjectIndex];
+  const part = subj.parts[currentPartIndex];
+  if(!confirm(`"${part.name}" Part-টা ডিলিট করবে? এর ভেতরের সব চ্যাপ্টারও মুছে যাবে।`)) return;
+  subj.parts.splice(currentPartIndex, 1);
+  sfxDelete();
+  await saveUserData();
+  showScreen('subject-detail');
+  renderSubjectDetail();
+  renderMission();
+  renderProgress();
+};
+
+function parseLines(v){ return v.split('\n').map(x=>x.replace(/^\s*(?:[-•*]|\d+[.)])\s*/,'').trim()).filter(Boolean); }
+function updateStreak(){
+  userData.days = userData.days || {}; userData.days[todayStr()] = 1;
+  const today = todayStr();
+  if(userData.lastActiveDate === today) return;
+  const y = new Date(); y.setDate(y.getDate()-1);
+  const yStr = y.toISOString().slice(0,10);
+  userData.streak = (userData.lastActiveDate === yStr) ? (userData.streak||0) + 1 : 1;
+  userData.lastActiveDate = today;
+}
+
+function fireConfetti(){
+  const layer = document.getElementById('confetti-layer');
+  const colors = ['#8a8a8a','#bdbdbd','#555','#e5e5e5','#2b2b2b'];
+  for(let i=0;i<26;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*100+'vw';
+    c.style.background = colors[i%colors.length];
+    c.style.animationDelay = (Math.random()*0.3)+'s';
+    layer.appendChild(c);
+    setTimeout(()=>c.remove(), 1800);
+  }
+}
+
+// ---------- Classes (todo-style) ----------
+function classTypeLabel(type){
+  return {online:'অনলাইন', offline:'অফলাইন', private:'প্রাইভেট', college:'কলেজ'}[type] || type;
+}
+function renderClasses(){
+  const list = document.getElementById('classes-list');
+  const classes = userData.classes || [];
+  if(classes.length === 0){
+    list.innerHTML = `<div class="empty-state"><span class="es-emoji">🗓️</span><span class="es-text">এখনো কোনো ক্লাস যোগ করা হয়নি — নিচে থেকে তোমার রুটিন সাজানো শুরু করো।</span></div>`;
+  } else {
+    list.innerHTML = '';
+    classes.forEach((c, i) => {
+      const row = document.createElement('div');
+      row.className = 'class-row';
+      row.innerHTML = `
+        <div class="checkbox ${c.done?'on':''}" data-ci="${i}">${c.done?ICONS.check:''}</div>
+        <div class="class-main" data-editci="${i}">
+          <div class="class-name ${c.done?'on':''}">${escapeHtml(c.subject)}</div>
+          <div class="class-meta-row">
+            <span class="tag tag-${c.type}">${classTypeLabel(c.type)}</span>
+            <span class="class-time">${escapeHtml(c.day)} · ${escapeHtml(c.time)}</span>
+          </div>
+          ${c.note ? `<div class="class-note">${escapeHtml(c.note)}</div>` : ''}
+        </div>
+        <div class="row-delete" data-delci="${i}">${ICONS.trash}</div>
+      `;
+      list.appendChild(row);
+    });
+    list.querySelectorAll('.checkbox').forEach(cb => {
+      cb.onclick = async (e) => {
+        e.stopPropagation();
+        cb.classList.add('pop');
+        const i = parseInt(cb.dataset.ci);
+        userData.classes[i].done = !userData.classes[i].done;
+        sfxSuccess();
+        await saveUserData();
+        renderClasses();
+      };
+    });
+    list.querySelectorAll('.class-main').forEach(el => {
+      el.onclick = () => { sfxTap(); openAddClassModal(parseInt(el.dataset.editci)); };
+    });
+    list.querySelectorAll('.row-delete').forEach(btn => {
+      btn.onclick = async (e) => {
+        e.stopPropagation();
+        const i = parseInt(btn.dataset.delci);
+        if(!confirm('এই ক্লাসটা ডিলিট করবে?')) return;
+        userData.classes.splice(i, 1);
+        sfxDelete();
+        await saveUserData();
+        renderClasses();
+      };
+    });
+  }
+}
+document.getElementById('add-class-card').onclick = () => openAddClassModal();
+
+// ---------- Routine (phase plan + weekly structure) ----------
+function renderRoutine(){
+  const phaseWrap = document.getElementById('routine-phases');
+  if(phaseWrap){
+    const today = new Date(); today.setHours(0,0,0,0);
+    phaseWrap.innerHTML = '';
+    ROUTINE_PHASES.forEach(p => {
+      const start = new Date(p.start), end = new Date(p.end);
+      let stateClass = 'upcoming', statusText = 'আসছে';
+      if(today >= start && today <= end){ stateClass = 'active'; statusText = '● বর্তমানে এই ফেজে আছিস'; }
+      else if(today > end){ stateClass = 'done'; statusText = '✓ সম্পন্ন'; }
+      const el = document.createElement('div');
+      el.className = `card rt-phase ${stateClass}`;
+      el.innerHTML = `
+        <div class="rt-phase-bar"></div>
+        <div class="rt-phase-body">
+          <div class="rt-phase-top">
+            <div class="rt-phase-name">${p.name}</div>
+            <div class="rt-phase-hours">${p.hours}</div>
+          </div>
+          <div class="rt-phase-dates">${p.dateLabel}</div>
+          <div class="rt-phase-desc">${p.desc}</div>
+          <div class="rt-status-tag ${stateClass}">${statusText}</div>
+        </div>
+      `;
+      phaseWrap.appendChild(el);
+    });
+  }
+  const weekWrap = document.getElementById('routine-week');
+  if(weekWrap){
+    weekWrap.innerHTML = '';
+    ROUTINE_WEEK.forEach(d => {
+      const row = document.createElement('div');
+      row.className = `rt-day ${d.checkpoint ? 'checkpoint' : ''}`;
+      row.innerHTML = `
+        <span class="rt-day-name">${d.day}</span>
+        <div class="rt-subjects">${d.tags.map(tg => `<span class="rt-tag ${tg.c}">${tg.t}</span>`).join('')}</div>
+      `;
+      weekWrap.appendChild(row);
+    });
+  }
+}
+
+// ---------- Progress ----------
+function renderProgress(){
+  const chs = allChapters();
+  const today = todayStr();
+  const doneToday = chs.filter(c => c.doneAt && c.doneAt.slice(0,10) === today).length;
+  document.getElementById('stat-today').textContent = chs.length ? Math.round((doneToday/chs.length)*100)+'%' : '0%';
+  document.getElementById('stat-streak').innerHTML = (userData.streak||0) + ` <span style="display:inline-flex; color:var(--amber);">${ICONS.flame}</span>`;
+
+  const now = new Date();
+  const weekAgo = new Date(now); weekAgo.setDate(now.getDate()-7);
+  const monthAgo = new Date(now); monthAgo.setDate(now.getDate()-30);
+  const doneWeek = chs.filter(c => c.doneAt && new Date(c.doneAt) >= weekAgo).length;
+  const doneMonth = chs.filter(c => c.doneAt && new Date(c.doneAt) >= monthAgo).length;
+  document.getElementById('stat-week').textContent = chs.length ? Math.round((doneWeek/chs.length)*100)+'%' : '0%';
+  document.getElementById('stat-month').textContent = chs.length ? Math.round((doneMonth/chs.length)*100)+'%' : '0%';
+
+  const remaining = chs.filter(c=>!c.done).length;
+  const targetEl = document.getElementById('daily-target');
+  if(userData.examDate){
+    const daysLeft = Math.ceil((new Date(userData.examDate) - now)/(1000*60*60*24));
+    if(daysLeft > 0 && remaining > 0){
+      targetEl.textContent = `বাকি আছে ${remaining}টা চ্যাপ্টার, হাতে ${daysLeft} দিন — মোটামুটি দিনে ${(remaining/daysLeft).toFixed(1)}টা করে ধরলে শেষ হয়ে যাবে।`;
+    } else if(remaining === 0){
+      targetEl.textContent = 'সব চ্যাপ্টার শেষ! এখন রিভিশনে ফোকাস করো।';
+    } else {
+      targetEl.textContent = 'পরীক্ষার তারিখ পার হয়ে গেছে বা আজই — প্রোফাইলে গিয়ে তারিখ ঠিক করে নাও।';
+    }
+  } else {
+    targetEl.textContent = 'পরীক্ষার তারিখ যোগ করলে এখানে দৈনিক টার্গেট দেখাবো।';
+  }
+
+  const rlist = document.getElementById('reflect-list');
+  const allRefs = userData.reflections || [];
+  const refs = allRefs.slice(-5).reverse();
+  rlist.innerHTML = refs.map(r => {
+    const idx = allRefs.indexOf(r);
+    return `<div style="display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--line); font-size:13.5px;">
+      <div style="flex:1;"><b style="color:var(--sub);">${r.date}:</b> ${escapeHtml(r.text)}</div>
+      <div class="row-delete" data-delri="${idx}">${ICONS.trash}</div>
+    </div>`;
+  }).join('');
+  rlist.querySelectorAll('.row-delete').forEach(btn => {
+    btn.onclick = async () => {
+      const idx = parseInt(btn.dataset.delri);
+      userData.reflections.splice(idx, 1);
+      sfxDelete();
+      await saveUserData();
+      renderProgress();
+    };
+  });
+}
+document.getElementById('btn-reflect').onclick = async () => {
+  const input = document.getElementById('reflect-input');
+  if(!input.value.trim()){ sfxError(); return; }
+  userData.reflections = userData.reflections || [];
+  userData.reflections.push({date: todayStr(), text: input.value.trim()});
+  input.value = '';
+  sfxSuccess();
+  await saveUserData();
+  renderProgress();
+};
+
+// ---------- Settings (Profile) ----------
+function renderSettingsForm(){
+  document.getElementById('toggle-dark').checked = dark;
+  document.getElementById('toggle-sound').checked = soundOn;
+  document.getElementById('settings-exam-name').value = userData.examName || '';
+  document.getElementById('settings-batch').value = userData.batch || '';
+  document.getElementById('settings-exam-date').value = userData.examDate || '';
+}
+document.getElementById('btn-save-settings').onclick = async () => {
+  userData.examName = document.getElementById('settings-exam-name').value.trim() || userData.examName;
+  userData.batch = document.getElementById('settings-batch').value.trim();
+  userData.examDate = document.getElementById('settings-exam-date').value || null;
+  await saveUserData();
+  renderHero();
+  const msg = document.getElementById('settings-saved-msg');
+  msg.style.display = 'block';
+  setTimeout(()=>{ msg.style.display = 'none'; }, 2000);
+};
+
+// ---------- Modals ----------
+function closeModal(){ document.getElementById('modal-bg').classList.remove('show'); }
+document.getElementById('modal-bg').onclick = (e) => { if(e.target.id==='modal-bg') closeModal(); };
+
+function openAddSubjectModal(){
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <div class="modal-icon-head">${ICONS.book}</div>
+    <div class="title" style="font-size:19px;">নতুন সাবজেক্ট✨</div>
+    <div class="field">
+      <input id="new-subj-name" placeholder=" ">
+      <label for="new-subj-name">সাবজেক্টের নাম (যেমন:- বাংলা)</label>
+    </div>
+    <div class="row" style="font-size:22px;">"এই সাবজেক্টে কি একাধিক Part/অংশ আছে? 🤔"</div>
+    <div class="chip-row" id="subj-parts-chips">
+      <div class="chip sel" data-v="no">না, একটাই</div>
+      
+      
+      <div class="chip" data-v="yes">হ্যাঁ, আছে</div>
+    </div>
+    <button class="btn-primary" id="save-subj"><span class="btn-label">যোগ করো</span></button>
+  `;
+  let hasParts = false;
+  document.querySelectorAll('#subj-parts-chips .chip').forEach(chip => {
+    chip.onclick = () => {
+      document.querySelectorAll('#subj-parts-chips .chip').forEach(c=>c.classList.remove('sel'));
+      chip.classList.add('sel');
+      hasParts = chip.dataset.v === 'yes';
+    };
+  });
+  document.getElementById('modal-bg').classList.add('show');
+  setTimeout(()=>document.getElementById('new-subj-name').focus(), 150);
+  document.getElementById('save-subj').onclick = async () => {
+    const name = document.getElementById('new-subj-name').value.trim();
+    if(!name){ sfxError(); return; }
+    userData.subjects = userData.subjects || [];
+    userData.subjects.push({name, chapters:[], parts:[], hasParts, colorIdx: userData.subjects.length % PALETTE.length});
+    sfxSuccess();
+    await saveUserData();
+    closeModal();
+    renderMission();
+    renderReminder();
+  };
+}
+
+document.getElementById('add-chapter-card').onclick = () => {
+  const subj = userData.subjects[currentSubjectIndex];
+  if(subj.hasParts){ openAddPartModal(currentSubjectIndex); return; }
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <div class="modal-icon-head">${ICONS.plus}</div>
+    <div class="title" style="font-size:19px;">নতুন চ্যাপ্টার</div>
+    <div class="eyebrow" style="margin-bottom:10px;">${escapeHtml(subj.name)}</div>
+    <div class="field">
+      <textarea id="new-ch-name" placeholder=" "></textarea>
+      <label for="new-ch-name">চ্যাপ্টারের নাম (প্রতি লাইনে একটা)</label>
+    </div>
+    <button class="btn-primary" id="save-ch"><span class="btn-label">যোগ করো</span></button>
+  `;
+  document.getElementById('modal-bg').classList.add('show');
+  setTimeout(()=>document.getElementById('new-ch-name').focus(), 150);
+  document.getElementById('save-ch').onclick = async () => {
+    const names = parseLines(document.getElementById('new-ch-name').value);
+    if(!names.length){ sfxError(); return; }
+    names.forEach(name=>userData.subjects[currentSubjectIndex].chapters.push({name, done:false, doneAt:null}));
+    sfxSuccess();
+    await saveUserData();
+    closeModal();
+    renderSubjectDetail();
+  };
+};
+
+function openAddClassModal(editIndex){
+  const isEdit = editIndex !== undefined && editIndex !== null;
+  const existing = isEdit ? userData.classes[editIndex] : null;
+  const body = document.getElementById('modal-body');
+  const subjectOptions = (userData.subjects||[]).map(s => `<option value="${escapeHtml(s.name)}">`).join('');
+  body.innerHTML = `
+    <div class="modal-icon-head">${ICONS.calendarSmall}</div>
+    <div class="title" style="font-size:19px;">${isEdit ? 'ক্লাস এডিট করো' : 'নতুন ক্লাস'}</div>
+    <div class="field">
+      <input id="new-cl-subject" placeholder=" " list="subject-datalist" value="${existing ? escapeHtml(existing.subject) : ''}">
+      <label for="new-cl-subject">সাবজেক্ট/টপিক (লিস্ট থেকে বাছো বা নিজে লেখো)</label>
+      <datalist id="subject-datalist">${subjectOptions}</datalist>
+    </div>
+    <div class="eyebrow" style="margin-bottom:10px;">ক্লাসের ধরন</div>
+    <div class="chip-row" id="cl-type-chips">
+      <div class="chip" data-v="college">কলেজ</div>
+      <div class="chip" data-v="online">অনলাইন</div>
+      <div class="chip" data-v="offline">অফলাইন</div>
+      <div class="chip" data-v="private">প্রাইভেট</div>
+    </div>
+    <div class="eyebrow" style="margin-bottom:10px;">কোন কোন দিন</div>
+    <div class="chip-row" id="cl-day-chips">
+      <div class="chip" data-v="শনি">শনি</div>
+      <div class="chip" data-v="রবি">রবি</div>
+      <div class="chip" data-v="সোম">সোম</div>
+      <div class="chip" data-v="মঙ্গল">মঙ্গল</div>
+      <div class="chip" data-v="বুধ">বুধ</div>
+      <div class="chip" data-v="বৃহস্পতি">বৃহস্পতি</div>
+      <div class="chip" data-v="শুক্র">শুক্র</div>
+    </div>
+    <div class="field">
+      <input id="new-cl-time" placeholder=" " value="${existing ? escapeHtml(existing.time) : ''}">
+      <label for="new-cl-time">সময় (যেমন: বিকাল ৫টা)</label>
+    </div>
+    <div class="field">
+      <input id="new-cl-note" placeholder=" " value="${existing && existing.note ? escapeHtml(existing.note) : ''}">
+      <label for="new-cl-note">নোট / লোকেশন / লিংক (ঐচ্ছিক)</label>
+    </div>
+    <button class="btn-primary" id="save-cl"><span class="btn-label">${isEdit ? 'সেভ করো' : 'যোগ করো'}</span></button>
+    ${isEdit ? `<button class="btn-ghost" id="delete-cl-from-modal" style="margin-top:10px; color:var(--warn); border-color:var(--warn-soft);">ক্লাসটা ডিলিট করো</button>` : ''}
+  `;
+  let clType = existing ? existing.type : 'online';
+  const clDays = new Set(existing && existing.day ? existing.day.split(',').map(d=>d.trim()).filter(Boolean) : []);
+  document.querySelectorAll('#cl-type-chips .chip').forEach(chip => {
+    if(chip.dataset.v === clType) chip.classList.add('sel');
+    chip.onclick = () => {
+      document.querySelectorAll('#cl-type-chips .chip').forEach(c=>c.classList.remove('sel'));
+      chip.classList.add('sel');
+      clType = chip.dataset.v;
+    };
+  });
+  document.querySelectorAll('#cl-day-chips .chip').forEach(chip => {
+    if(clDays.has(chip.dataset.v)) chip.classList.add('sel');
+    chip.onclick = () => {
+      chip.classList.toggle('sel');
+      if(clDays.has(chip.dataset.v)) clDays.delete(chip.dataset.v); else clDays.add(chip.dataset.v);
+    };
+  });
+  document.getElementById('modal-bg').classList.add('show');
+  setTimeout(()=>document.getElementById('new-cl-subject').focus(), 150);
+  document.getElementById('save-cl').onclick = async () => {
+    const subject = document.getElementById('new-cl-subject').value.trim();
+    if(!subject){ sfxError(); return; }
+    const payload = {
+      subject, done: existing ? existing.done : false,
+      type: clType,
+      day: Array.from(clDays).join(', '),
+      time: document.getElementById('new-cl-time').value.trim(),
+      note: document.getElementById('new-cl-note').value.trim()
+    };
+    userData.classes = userData.classes || [];
+    if(isEdit) userData.classes[editIndex] = payload; else userData.classes.push(payload);
+    sfxSuccess();
+    await saveUserData();
+    closeModal();
+    renderClasses();
+  };
+  if(isEdit){
+    document.getElementById('delete-cl-from-modal').onclick = async () => {
+      if(!confirm('এই ক্লাসটা ডিলিট করবে?')) return;
+      userData.classes.splice(editIndex, 1);
+      sfxDelete();
+      await saveUserData();
+      closeModal();
+      renderClasses();
+    };
+  }
+}
+
+</script>
+<script>
+(function(){const p=document.createElement('div');p.id='net-pill';document.body.appendChild(p);let t;
+function show(m,keep){p.textContent=m;p.classList.add('show');clearTimeout(t);if(!keep)t=setTimeout(()=>p.classList.remove('show'),2500);}
+addEventListener('offline',()=>show('অফলাইন — নেট এলে সেভ হয়ে যাবে',true));
+addEventListener('online',()=>show('অনলাইন — সিঙ্ক হচ্ছে ✓'));
+if(!navigator.onLine)show('অফলাইন — নেট এলে সেভ হয়ে যাবে',true);})();
+</script>
+<script>
+(function(){
+const g=id=>document.getElementById(id);
+const native=()=>{const C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform());};
+const LN=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
+
+// ---- Today card
+window.renderToday=function(){
+  const h=g('today-card'); if(!h||!userData) return;
+  const items=[];
+  (userData.subjects||[]).map((s,si)=>({s,si,d:daysSinceTouched(s)||0})).sort((a,b)=>b.d-a.d).forEach(({s,si})=>{
+    if(items.length>=2) return;
+    const list=s.hasParts?(s.parts||[]).flatMap(p=>p.chapters||[]):(s.chapters||[]);
+    const c=list.find(c=>!c.done); if(c) items.push({si,n:c.name,s:s.name});
+  });
+  if(!items.length){h.innerHTML='';return;}
+  h.innerHTML='<div class="card"><div class="eyebrow">আজকের কাজ</div>'+items.map(x=>`<div class="today-row" data-si="${x.si}"><div style="flex:1;min-width:0"><div class="s">${escapeHtml(x.s)}</div><div class="n">${escapeHtml(x.n)}</div></div><span class="subject-chevron">${ICONS.chevronRight}</span></div>`).join('')+'</div>';
+  h.querySelectorAll('.today-row').forEach(r=>r.onclick=()=>openSubjectDetail(+r.dataset.si));
+};
+
+// ---- Pomodoro + calendar
+const W=25*60,B=5*60; let pm={mode:'work',left:W,end:null,t:null};
+const fmt=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+function draw(){ g('pomo-time').textContent=fmt(pm.left); g('pomo-mode').textContent=pm.mode==='work'?'পড়ার সময়':'বিরতি'; g('pomo-start').textContent=pm.end?'থামাও':'শুরু করো'; }
+function cancelN(){ try{ const l=LN(); if(l) l.cancel({notifications:[{id:1001}]}); }catch(e){} }
+function done(){
+  sfxMilestone();
+  if(pm.mode==='work'){ const k=todayStr(); userData.focus=userData.focus||{}; userData.focus[k]=(userData.focus[k]||0)+25; updateStreak(); saveUserData(); pm.mode='brk'; pm.left=B; }
+  else { pm.mode='work'; pm.left=W; }
+  draw(); window.renderFocus();
+}
+function tick(){ pm.left=Math.max(0,Math.round((pm.end-Date.now())/1000)); draw(); if(pm.left<=0){ clearInterval(pm.t); pm.end=null; done(); } }
+async function startN(){ if(!native()) return; try{ const l=LN(); await l.requestPermissions(); await l.schedule({notifications:[{id:1001,title:'Mission 🎯',body:pm.mode==='work'?'২৫ মিনিট শেষ! বিরতি নাও।':'বিরতি শেষ, আবার শুরু করো।',schedule:{at:new Date(pm.end),allowWhileIdle:true}}]}); }catch(e){} }
+g('pomo-start').onclick=()=>{
+  if(pm.end){ clearInterval(pm.t); pm.end=null; cancelN(); draw(); return; }
+  pm.end=Date.now()+pm.left*1000; pm.t=setInterval(tick,500); startN(); draw();
+};
+g('pomo-reset').onclick=()=>{ clearInterval(pm.t); pm.end=null; pm.mode='work'; pm.left=W; cancelN(); draw(); };
+window.renderFocus=function(){
+  if(!userData) return;
+  const sel=g('pomo-subject'), cur=sel.value;
+  sel.innerHTML=(userData.subjects||[]).map(s=>`<option>${escapeHtml(s.name)}</option>`).join('')||'<option>সাবজেক্ট নেই</option>';
+  if(cur) sel.value=cur;
+  g('pomo-today').textContent='আজ ফোকাস করেছো: '+((userData.focus||{})[todayStr()]||0)+' মিনিট';
+  const days=userData.days||{}, f=userData.focus||{}; let html='';
+  for(let i=34;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const k=d.toISOString().slice(0,10);
+    html+=`<div class="cal-cell${(days[k]||f[k])?' on':''}${i===0?' today':''}"></div>`; }
+  g('cal-grid').innerHTML=html; draw();
+};
+
+// ---- Reminders
+window.scheduleReminders=async function(){
+  if(!native()||!userData) return; const l=LN(); if(!l) return;
+  const sig=[userData.remindOn,userData.remindTime,userData.examDate].join('|'); if(window._remSig===sig) return; window._remSig=sig;
+  try{
+    const p=await l.requestPermissions(); if(p.display!=='granted') return;
+    const pend=await l.getPending(); const old=pend.notifications.filter(n=>n.id<1000).map(n=>({id:n.id}));
+    if(old.length) await l.cancel({notifications:old});
+    if(!userData.remindOn) return;
+    const [h,m]=(userData.remindTime||'20:00').split(':').map(Number);
+    const list=[{id:1,title:'Mission 🎯',body:'আজকের পড়া শুরু করার সময় হয়েছে।',schedule:{on:{hour:h,minute:m},allowWhileIdle:true}}];
+    if(userData.examDate) [100,50,30,7,1].forEach(n=>{ const d=new Date(userData.examDate+'T09:00:00'); d.setDate(d.getDate()-n); if(d>new Date()) list.push({id:10+n,title:'পরীক্ষা আসছে',body:'পরীক্ষার আর '+n+' দিন বাকি।',schedule:{at:d,allowWhileIdle:true}}); });
+    await l.schedule({notifications:list});
+  }catch(e){console.error(e);}
+};
+g('toggle-remind').onchange=async e=>{ userData.remindOn=e.target.checked; await saveUserData(); scheduleReminders(); };
+g('remind-time').onchange=async e=>{ userData.remindTime=e.target.value||'20:00'; await saveUserData(); scheduleReminders(); };
+g('btn-save-settings').addEventListener('click',()=>setTimeout(scheduleReminders,50));
+
+// ---- Backup
+g('btn-export').onclick=async()=>{
+  const txt=JSON.stringify(userData);
+  try{ await navigator.clipboard.writeText(txt); alert('ব্যাকআপ কপি হয়েছে। Notes বা WhatsApp-এ পেস্ট করে সেভ রাখো।'); }catch(e){ prompt('এটা কপি করে রাখো:',txt); }
+  if(!native()){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'})); a.download='mission-backup.json'; a.click(); }
+};
+g('btn-import').onclick=()=>{
+  g('modal-body').innerHTML=`<div class="title" style="font-size:19px;">ব্যাকআপ ইমপোর্ট</div><div class="field"><textarea id="imp-txt" placeholder=" "></textarea><label for="imp-txt">ব্যাকআপ এখানে পেস্ট করো</label></div><button class="btn-primary" id="imp-go"><span class="btn-label">ইমপোর্ট করো</span></button>`;
+  g('modal-bg').classList.add('show');
+  g('imp-go').onclick=async()=>{
+    try{ const d=JSON.parse(g('imp-txt').value); if(!d||!Array.isArray(d.subjects)) throw 0;
+      if(!confirm('বর্তমান ডেটা বদলে যাবে। চালিয়ে যাবে?')) return;
+      Object.keys(userData).forEach(k=>delete userData[k]); Object.assign(userData,d);
+      await saveUserData(); closeModal(); renderAll(); sfxSuccess();
+    }catch(e){ sfxError(); alert('ব্যাকআপটা ঠিক নেই।'); }
+  };
+};
+
+// ---- hook into renderAll / renderProgress
+const ra=window.renderAll; window.renderAll=function(){ ra(); renderToday(); renderFocus();
+  g('toggle-remind').checked=!!userData.remindOn; g('remind-time').value=userData.remindTime||'20:00'; scheduleReminders(); };
+const rp=window.renderProgress; window.renderProgress=function(){ rp(); renderFocus(); };
+})();
+</script>
+</body>
+</html>
