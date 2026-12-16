@@ -1,0 +1,8 @@
+{
+  "appId": "com.piash.app",
+  "appName": "Mission",
+  "webDir": "www",
+  "plugins": {
+    "FirebaseAuthentication": { "skipNativeAuth": true, "providers": ["google.com"] }
+  }
+}
